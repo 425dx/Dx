@@ -1,6 +1,6 @@
 # D*JENNerate APPS.Co — app folder
 
-This folder holds all four D*JENNerate APPS.Co starter apps. Each app is in its own folder.
+This folder holds the D*JENNerate APPS.Co apps. Each app is in its own folder.
 
 | Folder | App | Type | Run |
 | --- | --- | --- | --- |
@@ -21,7 +21,21 @@ node tools/hub/server.mjs      # hub on http://localhost:3000 (binds 0.0.0.0)
 cd tools && npm run verify     # check all app types in Chromium
 ```
 
-The dashboard at `/` links every app: `/apps/im-rich-bitch-core/`, `/apps/da-og-guardian/`, `/apps/x-act-le/` and `/apps/dead-ass-extension/`. Open the same link on dev.1, dev.2, the host desktop and phones. See [`../tools/README.md`](../tools/README.md) and [`../AGENTS.md`](../AGENTS.md).
+The dashboard at `/` links every app. Each app has a route at `/apps/<folder>/`. Open the same link on dev.1, dev.2, the host desktop and phones. See [`../tools/README.md`](../tools/README.md) and [`../AGENTS.md`](../AGENTS.md).
+
+## Add a new app
+
+Make a new folder in this folder. Add `package.json` for a web app, `pubspec.yaml` for a Flutter app, `public/manifest.json` for a Chrome extension, or `server/index.js` for a web app with its own API. Run `node tools/build-all.mjs` and restart the hub.
+
+The hub finds the folder by itself. The new app gets a card on the dashboard and a route at `/apps/<folder>/`. You do not edit the hub.
+
+To set the card, add an optional `hub.json` in the app folder:
+
+```json
+{ "name": "My App", "tag": "Web app", "blurb": "One short line.", "icon": "★", "accent": "#f7931a", "preview": "/previews/my-app.png", "open": "Open" }
+```
+
+Without `hub.json`, the hub uses the app name from the splash code and simple defaults. Every app also needs the D*JENNerate splash first. See [`../AGENTS.md`](../AGENTS.md).
 
 ## Flutter 3.50.4 for this repo
 
