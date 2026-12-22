@@ -1,0 +1,9 @@
+{
+  "name": "X ACT LE",
+  "icon": "▣",
+  "accent": "#60a5fa",
+  "tag": "Web app + API",
+  "blurb": "Phone-shaped tenant shell. Create tenants and manage members kept apart by tenant.",
+  "preview": "/previews/x-act-le.png",
+  "open": "Open shell"
+}

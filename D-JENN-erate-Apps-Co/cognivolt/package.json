@@ -1,0 +1,9 @@
+{
+  "name": "cognivolt",
+  "private": true,
+  "version": "0.1.0",
+  "description": "COGNIVOLT — AI app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

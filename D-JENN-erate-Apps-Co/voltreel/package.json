@@ -1,0 +1,9 @@
+{
+  "name": "voltreel",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VOLTREEL — Entertainment app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

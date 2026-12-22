@@ -1,0 +1,9 @@
+{
+  "name": "D.E.A.D@$$",
+  "icon": "!",
+  "accent": "#fb7185",
+  "tag": "Chrome extension",
+  "blurb": "Warns you when a page shows an email you watch. Checks stay on your device.",
+  "preview": "/previews/dead-ass-extension-popup.png",
+  "open": "Open guide"
+}

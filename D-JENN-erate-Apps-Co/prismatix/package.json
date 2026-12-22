@@ -1,0 +1,9 @@
+{
+  "name": "prismatix",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PRISMATIX — AI app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

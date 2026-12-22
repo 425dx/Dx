@@ -1,0 +1,9 @@
+{
+  "name": "Da OG",
+  "icon": "◎",
+  "accent": "#2dd4bf",
+  "tag": "Flutter app",
+  "blurb": "Device dashboard for cameras, GPS, Bluetooth and RF sensors. Sample devices.",
+  "preview": "/previews/da-og-guardian.png",
+  "open": "Open devices"
+}

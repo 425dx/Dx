@@ -1,0 +1,15 @@
+{
+  "name": "djennerate-tools",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Build, preview and verification tools for the D*JENNerate APPS.Co repo.",
+  "scripts": {
+    "build": "node build-all.mjs",
+    "preview": "node hub/server.mjs",
+    "verify": "node verify-all.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

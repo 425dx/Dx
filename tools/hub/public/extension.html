@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>D.E.A.D@$$ — Extension guide</title>
+    <link rel="stylesheet" href="/hub.css" />
+  </head>
+  <body>
+    <div class="wrap doc">
+      <a class="back" href="/">← All apps</a>
+
+      <p class="eyebrow">Chrome extension · Manifest V3</p>
+      <h1>D.E.A.D@$$ — Duplicate Email Alarm</h1>
+      <p class="sub">
+        You add the email addresses you want to watch. When a page shows one of them, a small banner
+        appears at the top right and the toolbar badge shows the count. All checks stay in your
+        browser. No data leaves your device.
+      </p>
+
+      <div class="notice">
+        This is a browser extension, not a web page. Chrome does not run extensions inside a web
+        page, so it cannot open in this tab. Install it in Chrome or Chromium with the steps below.
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/downloads/dead-ass-extension.zip">Download extension (.zip)</a>
+        <a class="btn btn--ghost" href="/apps/dead-ass-extension/dist/manifest.json" target="_blank" rel="noreferrer">View manifest</a>
+      </div>
+
+      <section class="panel">
+        <h2>Install in Chrome</h2>
+        <ol class="steps">
+          <li>Click <strong>Download extension (.zip)</strong> and unzip it to a folder.</li>
+          <li>Open <code>chrome://extensions</code> in Chrome or Chromium.</li>
+          <li>Turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and select the unzipped folder.</li>
+          <li>Open the extension popup and add the email addresses you want to watch.</li>
+          <li>Open any page that shows one of those addresses. The banner and badge appear.</li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>What it looks like</h2>
+        <div class="shots">
+          <figure>
+            <img src="/previews/dead-ass-extension-popup.png" alt="D.E.A.D@$$ popup with one watched email" />
+            <figcaption>Popup: add an email address to watch</figcaption>
+          </figure>
+          <figure>
+            <img src="/previews/dead-ass-extension-banner.png" alt="Warning banner on a test page" />
+            <figcaption>Banner on a page that shows a watched email</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Permissions</h2>
+        <div class="tag-list">
+          <span>storage — keep the watch list on this device</span>
+          <span>activeTab — ask the current tab for matches</span>
+          <span>&lt;all_urls&gt; content script — check page text</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <p>Built from <code>D-JENN-erate-Apps-Co/dead-ass-extension</code> · <code>npm run build</code> creates <code>dist/</code>.</p>
+      </footer>
+    </div>
+  </body>
+</html>
