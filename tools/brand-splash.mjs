@@ -29,7 +29,12 @@ export function discoverApps() {
     if (fs.existsSync(path.join(dir, 'pubspec.yaml'))) {
       apps.push({ slug: entry.name, dir, kind: 'flutter' });
     } else if (fs.existsSync(path.join(dir, 'package.json'))) {
-      apps.push({ slug: entry.name, dir, kind: 'npm' });
+      // npm apps: Chrome extension (public/manifest.json), app with its own API server
+      // (server/index.js), or a plain web app (built into dist/).
+      let kind = 'web';
+      if (fs.existsSync(path.join(dir, 'public', 'manifest.json'))) kind = 'extension';
+      else if (fs.existsSync(path.join(dir, 'server', 'index.js'))) kind = 'api';
+      apps.push({ slug: entry.name, dir, kind });
     }
   }
   return apps;

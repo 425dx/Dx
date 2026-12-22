@@ -118,9 +118,10 @@ try {
     await page.waitForSelector('#splash', { state: 'detached', timeout: 16000 });
     await page.waitForSelector('.card', { timeout: 10000 });
     const cards = await page.locator('.card').count();
-    assert(cards === 4, `expected 4 app cards, found ${cards}`);
+    const expected = status.apps.length;
+    assert(cards === expected, `expected ${expected} app cards, found ${cards}`);
     const statusText = await page.locator('#status-line').innerText();
-    assert(/4 of 4 apps ready/.test(statusText), `status line: ${statusText}`);
+    assert(statusText.includes(`${expected} of ${expected} apps ready`), `status line: ${statusText}`);
     await page.screenshot({ path: path.join(previewsDir, 'hub.png'), fullPage: true });
     await page.close();
     return `${cards} app cards`;

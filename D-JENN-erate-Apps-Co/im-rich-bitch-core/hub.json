@@ -1,0 +1,9 @@
+{
+  "name": "I.M R.I.C.H Bit.C.H",
+  "icon": "₿",
+  "accent": "#f7931a",
+  "tag": "Flutter app",
+  "blurb": "Mining dashboard: hashrate, shares, uptime and your own public wallet list. Fee 0%.",
+  "preview": "/previews/im-rich-bitch-core.png",
+  "open": "Open dashboard"
+}

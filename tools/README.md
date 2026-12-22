@@ -21,18 +21,22 @@ node tools/hub/server.mjs              # http://localhost:3000, listens on 0.0.0
 PORT=8080 node tools/hub/server.mjs    # other port
 ```
 
+The hub finds apps by itself. It uses the same discovery as the build (`discoverApps()` in `tools/brand-splash.mjs`): every folder in `D-JENN-erate-Apps-Co/` with a `pubspec.yaml` (Flutter), a `public/manifest.json` (Chrome extension), a `server/index.js` (web app with its own API) or another `package.json` (web app) gets a card on the dashboard and a route at `/apps/<slug>/`. Do not add apps to a list in the server. New folders show up on the next status request, with no hub restart. New API apps start on the next status request.
+
 | Route | What it serves |
 | --- | --- |
-| `/` | Dashboard: one card per app, copy link, LAN addresses |
-| `/apps/im-rich-bitch-core/` | Flutter web build of I.M R.I.C.H Bit.C.H |
-| `/apps/da-og-guardian/` | Flutter web build of Da OG |
-| `/apps/x-act-le/` | X ACT LE React shell; API proxied from `/apps/x-act-le/api/...` |
-| `/apps/dead-ass-extension/` | D.E.A.D@$$ install guide, screenshots and zip download |
-| `/downloads/dead-ass-extension.zip` | Unpacked extension as a zip |
+| `/` | Dashboard: one card per discovered app, copy link, LAN addresses |
+| `/apps/<slug>/` | The app: Flutter build, web build, or extension install guide |
+| `/apps/<slug>/api/...` | API passthrough for apps with `server/index.js` |
+| `/downloads/<slug>.zip` | Unpacked extension as a zip (extension apps only) |
 | `/previews/<file>` | Screenshots from `previews/` |
 | `/api/hub/status` | JSON status of every app and access URLs |
 
-The hub starts the X ACT LE API itself on `127.0.0.1:8787` (change with `API_PORT=...`) and stops it when the hub stops.
+Examples: `/apps/im-rich-bitch-core/`, `/apps/da-og-guardian/`, `/apps/x-act-le/`, `/apps/dead-ass-extension/`, `/downloads/dead-ass-extension.zip`.
+
+Card text and colors come from an optional `hub.json` in the app folder: `{ "name", "tag", "blurb", "icon", "accent", "preview", "open" }`. Without `hub.json`, the hub uses the app name from the splash code, a preview at `/previews/<slug>.png` if it exists, and simple defaults.
+
+The hub starts each API app (`server/index.js`, e.g. X ACT LE) itself on `127.0.0.1:8787` (change with `API_PORT=...`, one port per API app) and stops it when the hub stops.
 
 ## Build
 

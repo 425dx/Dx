@@ -23,8 +23,8 @@ cd D-JENN-erate-Apps-Co
 
 | Tool | Where | Use |
 | --- | --- | --- |
-| Preview hub | `tools/hub/server.mjs` | Serves the dashboard and all four apps from one port (default 3000, binds `0.0.0.0`). |
-| Build all | `tools/build-all.mjs` | Builds the Flutter web apps (with `/apps/<slug>/` base path), X ACT LE and the extension. |
+| Preview hub | `tools/hub/server.mjs` | Discovers every app folder and serves the dashboard, all apps and app APIs from one port (default 3000, binds `0.0.0.0`). |
+| Build all | `tools/build-all.mjs` | Discovers every app folder and builds it (Flutter with `/apps/<slug>/` base path, npm apps with `npm run build`). |
 | Verify all | `tools/verify-all.mjs` (`cd tools && npm run verify`) | Starts a temporary hub, checks every app type in Chromium, saves screenshots to `previews/`. |
 | Setup | `tools/setup-tools.sh` | Installs Flutter 3.50.4, npm packages, Playwright Chromium and builds all apps. |
 | Flutter SDK | `D-JENN-erate-Apps-Co/.flutter-sdk/` (git-ignored) | Pinned by `.flutter-version` (3.50.4). Reinstall with `D-JENN-erate-Apps-Co/scripts/install-flutter.sh`. |
@@ -33,6 +33,8 @@ Requirements: Node.js 24 (X ACT LE uses `node:sqlite`) and Chromium for extensio
 
 ## Preview routes
 
+The preview hub finds apps by itself, the same way the build does (`discoverApps()` in `tools/brand-splash.mjs`). Every app folder gets a card and a route `/apps/<slug>/`. Do not add new apps to a list in `tools/hub/server.mjs` or `tools/hub/public/hub.js`.
+
 | App | Folder | Type | Hub route |
 | --- | --- | --- | --- |
 | I.M R.I.C.H Bit.C.H | `im-rich-bitch-core/` | Flutter web build | `/apps/im-rich-bitch-core/` |
@@ -40,7 +42,9 @@ Requirements: Node.js 24 (X ACT LE uses `node:sqlite`) and Chromium for extensio
 | X ACT LE | `x-act-le/` | React shell + Node/SQLite API | `/apps/x-act-le/` |
 | D.E.A.D@$$ | `dead-ass-extension/` | Chrome extension (Manifest V3) | `/apps/dead-ass-extension/` (guide page) |
 
-Hub extras: `/api/hub/status` (JSON app status and access URLs), `/previews/<file>` (screenshots), `/downloads/dead-ass-extension.zip`, `/brand/<file>` (company logo / intro video).
+App type comes from the folder: `pubspec.yaml` = Flutter (`build/web`), `public/manifest.json` = Chrome extension (`dist/` + guide page + `/downloads/<slug>.zip`), `server/index.js` = web app with its own API (`dist/` + `/apps/<slug>/api/...` proxy), other `package.json` = web app (`dist/`). Optional `<slug>/hub.json` sets the card text and colors (`name`, `tag`, `blurb`, `icon`, `accent`, `preview`, `open`). Without it, the hub uses the splash app name and defaults.
+
+Hub extras: `/api/hub/status` (JSON app status and access URLs), `/previews/<file>` (screenshots), `/downloads/<slug>.zip` (extension apps), `/brand/<file>` (company logo / intro video).
 
 ## Commands
 

@@ -49,41 +49,6 @@
   show('video');
 })();
 
-const META = {
-  'im-rich-bitch-core': {
-    icon: '₿',
-    accent: '#f7931a',
-    tag: 'Flutter app',
-    blurb: 'Mining dashboard: hashrate, shares, uptime and your own public wallet list. Fee 0%.',
-    preview: '/previews/im-rich-bitch-core.png',
-    open: 'Open dashboard',
-  },
-  'da-og-guardian': {
-    icon: '◎',
-    accent: '#2dd4bf',
-    tag: 'Flutter app',
-    blurb: 'Device dashboard for cameras, GPS, Bluetooth and RF sensors. Sample devices.',
-    preview: '/previews/da-og-guardian.png',
-    open: 'Open devices',
-  },
-  'x-act-le': {
-    icon: '▣',
-    accent: '#60a5fa',
-    tag: 'Web app + API',
-    blurb: 'Phone-shaped tenant shell. Create tenants and manage members kept apart by tenant.',
-    preview: '/previews/x-act-le.png',
-    open: 'Open shell',
-  },
-  'dead-ass-extension': {
-    icon: '!',
-    accent: '#fb7185',
-    tag: 'Chrome extension',
-    blurb: 'Warns you when a page shows an email you watch. Checks stay on your device.',
-    preview: '/previews/dead-ass-extension-popup.png',
-    open: 'Open guide',
-  },
-};
-
 const appsEl = document.getElementById('apps');
 const statusLine = document.getElementById('status-line');
 const statusDot = document.getElementById('status-dot');
@@ -117,7 +82,15 @@ function el(tag, className, text) {
 function renderApps(apps) {
   appsEl.replaceChildren();
   for (const app of apps) {
-    const meta = META[app.slug] || { icon: '•', accent: '#f7931a', tag: 'App', blurb: '', preview: '', open: 'Open' };
+    // Card info comes from the hub status (app folder hub.json + defaults). No list to edit here.
+    const meta = {
+      icon: app.icon || '•',
+      accent: app.accent || '#f7931a',
+      tag: app.tag || 'App',
+      blurb: app.blurb || '',
+      preview: app.preview || '',
+      open: app.open || 'Open',
+    };
     const card = el('a', 'card');
     card.href = app.url;
     card.style.setProperty('--accent', meta.accent);
