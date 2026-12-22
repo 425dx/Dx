@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Copied from ../brand by tools/build-all.mjs
+public/brand/
+*.log

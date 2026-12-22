@@ -1,9 +1,11 @@
-// Verifies the preview hub and all four app types in Chromium, and refreshes previews/.
+// Verifies the preview hub and all five app types in Chromium, and refreshes previews/.
 //   cd tools && npm run verify
 //
 // - Starts a temporary hub on VERIFY_PORT (default 3100) with the X ACT LE API on VERIFY_API_PORT (default 8789).
-// - Checks the dashboard, both Flutter web builds, X ACT LE (UI + proxied API), and the Chrome extension
-//   (loads dist/ unpacked, adds a watched email, checks the banner and the badge on a test page).
+// - Checks both Flutter web builds, the 20X suite static web apps (splash, click to skip, app stage
+//   renders, screenshot), X ACT LE (UI + proxied API), and the Chrome extension (loads dist/ unpacked,
+//   adds a watched email, checks the banner and the badge on a test page). The dashboard check runs
+//   last so hub.png shows the fresh app previews.
 // - Saves screenshots to previews/.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -111,22 +113,6 @@ try {
 
   browser = await launchChromium();
 
-  await check('hub dashboard', async () => {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
-    await page.goto(`${HUB_URL}/`, { waitUntil: 'load' });
-    await page.waitForSelector('#splash', { timeout: 4000 });
-    await page.waitForSelector('#splash', { state: 'detached', timeout: 16000 });
-    await page.waitForSelector('.card', { timeout: 10000 });
-    const cards = await page.locator('.card').count();
-    const expected = status.apps.length;
-    assert(cards === expected, `expected ${expected} app cards, found ${cards}`);
-    const statusText = await page.locator('#status-line').innerText();
-    assert(statusText.includes(`${expected} of ${expected} apps ready`), `status line: ${statusText}`);
-    await page.screenshot({ path: path.join(previewsDir, 'hub.png'), fullPage: true });
-    await page.close();
-    return `${cards} app cards`;
-  });
-
   for (const slug of ['im-rich-bitch-core', 'da-og-guardian']) {
     await check(`flutter app: ${slug}`, async () => {
       const page = await browser.newPage({ viewport: { width: 430, height: 900 }, deviceScaleFactor: 2 });
@@ -139,6 +125,35 @@ try {
       assert(errors.length === 0, `page error: ${errors[0]}`);
       await page.close();
       return 'rendered, screenshot saved';
+    });
+  }
+
+  const staticApps = status.apps.filter((app) => app.kind === 'static');
+  for (const app of staticApps) {
+    await check(`static app: ${app.slug}`, async () => {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(String(err)));
+      await page.goto(`${HUB_URL}/apps/${app.slug}/`, { waitUntil: 'load', timeout: 30000 });
+      await page.waitForSelector('.brand-splash', { timeout: 8000 });
+      const videoSrc = await page.locator('.brand-splash video').getAttribute('src');
+      assert(
+        videoSrc && videoSrc.includes('brand/intro.mp4'),
+        `splash video src: ${videoSrc} (expected brand/intro.mp4)`,
+      );
+      const splashApp = await page.locator('.brand-splash').getAttribute('data-app');
+      assert(splashApp === app.name, `splash app name "${splashApp}" does not match "${app.name}"`);
+      await page.click('.brand-splash');
+      await page.waitForSelector('.brand-splash', { state: 'detached', timeout: 5000 });
+      const heading = page.locator('#activeAppStage h1');
+      await heading.waitFor({ timeout: 15000 });
+      const title = (await heading.innerText()).trim();
+      assert(title === app.name, `app stage title "${title}" does not match "${app.name}"`);
+      await sleep(400);
+      await page.screenshot({ path: path.join(previewsDir, `${app.slug}.png`) });
+      assert(errors.length === 0, `page error: ${errors[0]}`);
+      await page.close();
+      return 'splash skipped, app stage rendered, screenshot saved';
     });
   }
 
@@ -243,6 +258,22 @@ try {
       testServer.close();
       fs.rmSync(profileDir, { recursive: true, force: true });
     }
+  });
+  await check('hub dashboard', async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
+    await page.goto(`${HUB_URL}/`, { waitUntil: 'load' });
+    await page.waitForSelector('#splash', { timeout: 4000 });
+    await page.waitForSelector('#splash', { state: 'detached', timeout: 16000 });
+    await page.waitForSelector('.card', { timeout: 10000 });
+    const cards = await page.locator('.card').count();
+    const expected = status.apps.length;
+    assert(cards === expected, `expected ${expected} app cards, found ${cards}`);
+    const statusText = await page.locator('#status-line').innerText();
+    assert(statusText.includes(`${expected} of ${expected} apps ready`), `status line: ${statusText}`);
+    await sleep(600); // card preview images load
+    await page.screenshot({ path: path.join(previewsDir, 'hub.png'), fullPage: true });
+    await page.close();
+    return `${cards} app cards`;
   });
 } catch (err) {
   results.push({ name: 'verify runner', ok: false, note: String(err.message || err) });

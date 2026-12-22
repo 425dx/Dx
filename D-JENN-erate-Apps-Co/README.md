@@ -9,6 +9,33 @@ This folder holds the D*JENNerate APPS.Co apps. Each app is in its own folder.
 | `dead-ass-extension/` | D.E.A.D@$$ | Chrome extension (React + Tailwind) | `npm run build`, load `dist/` in Chrome |
 | `x-act-le/` | X ACT LE | React + Node + SQLite web app | `npm run build && npm start` |
 
+## 20X suite apps (static web apps)
+
+These 20 apps come from the Google Drive folder `D*JENNerate Apps.Co`. Each folder holds `src/app.html` (plain HTML, unmodified from Drive), `LAUNCH_KIT.md` and `hub.json`. Each has a `build.mjs` that adds the D*JENNerate splash first and copies `public/` into `dist/`.
+
+| Folder | App | Tag | Source folder |
+| --- | --- | --- | --- |
+| `cognivolt/` | COGNIVOLT | AI app | AI / 01 |
+| `voltreel/` | VOLTREEL | Entertainment app | Entertainment / 02 |
+| `cathodix/` | CATHODIX | Entertainment app | Entertainment / 03 |
+| `chromavault/` | CHROMAVAULT | Entertainment app | Entertainment / 04 |
+| `vaultpulse/` | VAULTPULSE | Productivity app | Productivity / 05 |
+| `sonovolt/` | SONOVOLT | Entertainment app | Entertainment / 06 |
+| `mirageblink/` | MIRAGEBLINK | Entertainment app | Entertainment / 07 |
+| `magnetiq/` | MAGNETIQ | Entertainment app | Entertainment / 08 |
+| `glottpulse/` | GLOTTPULSE | Productivity app | Productivity / 09 |
+| `splicekinetix/` | SPLICEKINETIX | Productivity app | Productivity / 10 |
+| `artifexium/` | ARTIFEXIUM | AI app | AI / 11 |
+| `veridex/` | VERIDEX | AI app | AI / 12 |
+| `kinetinote/` | KINETINOTE | Productivity app | Productivity / 13 |
+| `prismatix/` | PRISMATIX | AI app | AI / 14 |
+| `voxforge/` | VOXFORGE | AI app | AI / 15 |
+| `shardvault/` | SHARDVAULT | Productivity app | Productivity / 16 |
+| `nocturneflux/` | NOCTURNEFLUX | Entertainment app | Entertainment / 17 |
+| `mythosbox/` | MYTHOSBOX | Entertainment app | Entertainment / 18 |
+| `kaijuvision/` | KAIJUVISION | Entertainment app | Entertainment / 19 |
+| `nexusarcade/` | NEXUSARCADE | Entertainment app | Entertainment / 20 |
+
 Each app folder has its own README with details, files and data notes. Screenshots of every app are in [`../previews/`](../previews/).
 
 ## Preview hub (one link for every app)

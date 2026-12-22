@@ -12,6 +12,7 @@ D-JENN-erate-Apps-Co/
 ├── dead-ass-extension/     D.E.A.D@$$           (Chrome extension, React + Tailwind)
 ├── da-og-guardian/         Da OG                (Flutter)
 ├── x-act-le/               X ACT LE             (React + Node + SQLite)
+├── cognivolt/ ...         20X suite apps (20 static HTML apps from Drive)
 ├── scripts/install-flutter.sh
 ├── .flutter-version        pinned Flutter version: 3.50.4
 ├── .fvmrc                  same pin for FVM users
@@ -60,7 +61,7 @@ flutter --version
 
 ## 🖥️ Preview hub (all apps on one link)
 
-The repo has one preview address for every app. The hub serves the dashboard and all four apps from a single port (default 3000, listens on `0.0.0.0`).
+The repo has one preview address for every app. The hub serves the dashboard and all 24 apps from a single port (default 3000, listens on `0.0.0.0`).
 
 ```bash
 ./tools/setup-tools.sh            # once: Flutter 3.50.4, npm packages, Playwright Chromium, build all
@@ -76,6 +77,7 @@ cd tools && npm run verify        # check every app type in Chromium, refresh pr
 | `/apps/da-og-guardian/` | Da OG (Flutter web build) |
 | `/apps/x-act-le/` | X ACT LE (React shell; API proxied at `/apps/x-act-le/api/...`) |
 | `/apps/dead-ass-extension/` | D.E.A.D@$$ install guide + zip download (extensions cannot run inside a web page) |
+| `/apps/<slug>/` | 20X suite apps (20 static web apps: COGNIVOLT, VOLTREEL, CATHODIX, and 17 more) |
 | `/api/hub/status` | App status and access URLs (JSON) |
 | `/brand/<file>` | Company logo or intro video from `D-JENN-erate-Apps-Co/brand/` |
 
