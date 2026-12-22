@@ -1,10 +1,10 @@
 # AGENTS.md — build, preview and verify this repo
 
-This repository is the D*JENNerate APPS.Co workspace. All apps live in `d*JENNerate-Apps-Co/`.
-Quote the folder name in shell commands because of the `*`:
+This repository is the D*JENNerate APPS.Co workspace. All apps live in `D-JENN-erate-Apps-Co/`.
+The folder name is safe on Windows, macOS and Linux.
 
 ```bash
-cd 'd*JENNerate-Apps-Co'
+cd D-JENN-erate-Apps-Co
 ```
 
 ## Tooling in this repo
@@ -15,7 +15,7 @@ cd 'd*JENNerate-Apps-Co'
 | Build all | `tools/build-all.mjs` | Builds the Flutter web apps (with `/apps/<slug>/` base path), X ACT LE and the extension. |
 | Verify all | `tools/verify-all.mjs` (`cd tools && npm run verify`) | Starts a temporary hub, checks every app type in Chromium, saves screenshots to `previews/`. |
 | Setup | `tools/setup-tools.sh` | Installs Flutter 3.50.4, npm packages, Playwright Chromium and builds all apps. |
-| Flutter SDK | `d*JENNerate-Apps-Co/.flutter-sdk/` (git-ignored) | Pinned by `.flutter-version` (3.50.4). Reinstall with `d*JENNerate-Apps-Co/scripts/install-flutter.sh`. |
+| Flutter SDK | `D-JENN-erate-Apps-Co/.flutter-sdk/` (git-ignored) | Pinned by `.flutter-version` (3.50.4). Reinstall with `D-JENN-erate-Apps-Co/scripts/install-flutter.sh`. |
 
 Requirements: Node.js 24 (X ACT LE uses `node:sqlite`) and Chromium for extension checks.
 
@@ -52,7 +52,7 @@ cd tools && npm run verify
 ## App notes for agents
 
 ### Flutter apps (`im-rich-bitch-core`, `da-og-guardian`)
-- Flutter 3.50.4 / Dart 3.14. Use the repo SDK: `export PATH="$PWD/d*JENNerate-Apps-Co/.flutter-sdk/bin:$PATH"`.
+- Flutter 3.50.4 / Dart 3.14. Use the repo SDK: `export PATH="$PWD/D-JENN-erate-Apps-Co/.flutter-sdk/bin:$PATH"`.
 - In Flutter 3.50, Material comes from `package:material_ui/material_ui.dart`, not `package:flutter/material.dart`.
 - Web builds for the hub must use `--base-href /apps/<slug>/`. `tools/build-all.mjs` does this. A plain `flutter build web` gives a root-based build that will not load under `/apps/.../`.
 - `flutter analyze --no-pub` and `flutter build web` are the checks. The apps are mobile-sized (430x900 is the preview viewport).
@@ -80,5 +80,5 @@ cd tools && npm run verify
 
 - Freebuff cloud preview exposes only port 3000, so keep the hub on 3000 there (`PORT=3000`). The preview URL works from any device with internet access.
 - When the hub runs on the host desktop, its printed network URLs (also in `/api/hub/status` and the hub's "On your network" panel) work from dev.1, dev.2, phones and tablets on the same LAN.
-- Git-ignored: `d*JENNerate-Apps-Co/.flutter-sdk/`, `**/node_modules/`, `**/build/`, `**/dist/`, `x-act-le/data/`. Do not commit them.
+- Git-ignored: `D-JENN-erate-Apps-Co/.flutter-sdk/`, `**/node_modules/`, `**/build/`, `**/dist/`, `x-act-le/data/`. Do not commit them.
 - Screenshots belong in `previews/` and are refreshed by `tools/verify-all.mjs`.

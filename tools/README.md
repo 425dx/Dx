@@ -8,7 +8,7 @@ Tooling for previewing all app types in this repo on one link.
 ./tools/setup-tools.sh
 ```
 
-This installs Flutter 3.50.4 (into `d*JENNerate-Apps-Co/.flutter-sdk/`), npm packages, Playwright Chromium and builds all apps. On Linux, if Chromium cannot start because of missing OS libraries:
+This installs Flutter 3.50.4 (into `D-JENN-erate-Apps-Co/.flutter-sdk/`), npm packages, Playwright Chromium and builds all apps. On Linux, if Chromium cannot start because of missing OS libraries:
 
 ```bash
 cd tools && sudo npx playwright install-deps chromium

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
-const extDist = path.join(repoRoot, 'd*JENNerate-Apps-Co', 'dead-ass-extension', 'dist');
+const extDist = path.join(repoRoot, 'D-JENN-erate-Apps-Co', 'dead-ass-extension', 'dist');
 const previewsDir = path.join(repoRoot, 'previews');
 fs.mkdirSync(previewsDir, { recursive: true });
 

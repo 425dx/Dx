@@ -3,9 +3,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-COMPANY="$ROOT/d*JENNerate-Apps-Co"
+COMPANY="$ROOT/D-JENN-erate-Apps-Co"
 
-echo "==> 1/5 Flutter 3.50.4 (pinned in d*JENNerate-Apps-Co/.flutter-version)"
+echo "==> 1/5 Flutter 3.50.4 (pinned in D-JENN-erate-Apps-Co/.flutter-version)"
 "$COMPANY/scripts/install-flutter.sh"
 
 echo "==> 2/5 Tool packages (Playwright)"

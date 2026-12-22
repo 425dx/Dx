@@ -21,7 +21,7 @@ Sample devices are in `lib/models.dart` (`sampleDevices`). Edit that list or rep
 
 ## Run
 
-From `d*JENNerate-Apps-Co`:
+From `D-JENN-erate-Apps-Co`:
 
 ```bash
 export PATH="$PWD/.flutter-sdk/bin:$PATH"

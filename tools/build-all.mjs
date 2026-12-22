@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const toolsDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(toolsDir, '..');
-const companyDir = path.join(repoRoot, 'd*JENNerate-Apps-Co');
+const companyDir = path.join(repoRoot, 'D-JENN-erate-Apps-Co');
 
 const FLUTTER_APPS = [
   { slug: 'im-rich-bitch-core', dir: path.join(companyDir, 'im-rich-bitch-core') },
@@ -58,12 +58,12 @@ for (const app of FLUTTER_APPS.filter((item) => want(item.slug))) {
     if (!flutterBin) flutterBin = findFlutter();
     if (!flutterBin) {
       throw new Error(
-        'Flutter 3.50.4 was not found. Install it with: ./d*JENNerate-Apps-Co/scripts/install-flutter.sh',
+        'Flutter 3.50.4 was not found. Install it with: ./D-JENN-erate-Apps-Co/scripts/install-flutter.sh',
       );
     }
     run(flutterBin, ['pub', 'get'], app.dir);
     run(flutterBin, ['build', 'web', '--base-href', `/apps/${app.slug}/`], app.dir);
-    console.log(`Built ${app.slug} -> d*JENNerate-Apps-Co/${app.slug}/build/web`);
+    console.log(`Built ${app.slug} -> D-JENN-erate-Apps-Co/${app.slug}/build/web`);
   } catch (err) {
     failed += 1;
     console.error(`FAILED ${app.slug}: ${err.message}`);

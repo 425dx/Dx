@@ -50,7 +50,7 @@ The two Flutter apps use Dart 3.14 and `package:material_ui/material_ui.dart`, t
 ## Quick start for every app
 
 ```bash
-cd 'd*JENNerate-Apps-Co'
+cd D-JENN-erate-Apps-Co
 
 # Flutter apps
 export PATH="$PWD/.flutter-sdk/bin:$PATH"

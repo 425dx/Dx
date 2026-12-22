@@ -23,7 +23,7 @@ To show real values, connect your own mining pool in `lib/pages/dashboard_page.d
 
 ## Run
 
-From `d*JENNerate-Apps-Co`:
+From `D-JENN-erate-Apps-Co`:
 
 ```bash
 export PATH="$PWD/.flutter-sdk/bin:$PATH"

@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const toolsDir = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(toolsDir, '..');
-const companyDir = path.join(repoRoot, 'd*JENNerate-Apps-Co');
+const companyDir = path.join(repoRoot, 'D-JENN-erate-Apps-Co');
 const publicDir = path.join(__dirname, 'public');
 const previewsDir = path.join(repoRoot, 'previews');
 

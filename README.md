@@ -4,10 +4,10 @@ Welcome to the official production repository for **D*JENNerate APPS.Co**. This 
 
 ## 📂 Repository Structure
 
-All applications live in the parent folder `d*JENNerate-Apps-Co/`. Quote the folder name in a shell because of the `*`.
+All applications live in the parent folder `D-JENN-erate-Apps-Co/`. The name uses only letters and hyphens, so it is safe on Windows, macOS and Linux.
 
 ```text
-d*JENNerate-Apps-Co/
+D-JENN-erate-Apps-Co/
 ├── im-rich-bitch-core/     I.M R.I.C.H Bit.C.H  (Flutter)
 ├── dead-ass-extension/     D.E.A.D@$$           (Chrome extension, React + Tailwind)
 ├── da-og-guardian/         Da OG                (Flutter)
@@ -48,11 +48,11 @@ Every app folder has its own README with files, data and run steps. The SDK fold
 
 ## 🧰 Flutter setup
 
-The two Flutter apps need **Flutter 3.50.4** (Dart 3.14). The version is pinned in `d*JENNerate-Apps-Co/.flutter-version`.
-The SDK is installed in `d*JENNerate-Apps-Co/.flutter-sdk/`. That folder is ignored by git, so install it again on a new machine:
+The two Flutter apps need **Flutter 3.50.4** (Dart 3.14). The version is pinned in `D-JENN-erate-Apps-Co/.flutter-version`.
+The SDK is installed in `D-JENN-erate-Apps-Co/.flutter-sdk/`. That folder is ignored by git, so install it again on a new machine:
 
 ```bash
-cd 'd*JENNerate-Apps-Co'
+cd D-JENN-erate-Apps-Co
 ./scripts/install-flutter.sh
 export PATH="$PWD/.flutter-sdk/bin:$PATH"
 flutter --version
@@ -84,10 +84,10 @@ Start up and agent notes: see [`AGENTS.md`](AGENTS.md).
 
 ## 🚀 Quick Deployment Guide
 
-To run any project, go to its folder inside `d*JENNerate-Apps-Co`:
+To run any project, go to its folder inside `D-JENN-erate-Apps-Co`:
 
 ```bash
-cd 'd*JENNerate-Apps-Co'
+cd D-JENN-erate-Apps-Co
 export PATH="$PWD/.flutter-sdk/bin:$PATH"
 
 # Flutter apps
