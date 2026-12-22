@@ -53,12 +53,11 @@ cd tools && npm run verify
 
 Every app shows a company brand screen first when it opens:
 
-- Preview hub dashboard: overlay in `tools/hub/public/index.html` + `hub.js`; tries `/brand/intro.mp4`, then `/brand/logo.png`, then the built-in "DJ" mark. Click or wait to skip.
-- X ACT LE: `src/BrandSplash.jsx`; tries `brand/intro.mp4`, then `brand/logo.png`, then the mark. `tools/build-all.mjs` copies brand files into `x-act-le/public/brand/`.
-- Flutter apps: `lib/widgets/brand_splash.dart` (`BrandGate`); shows bundled `assets/brand/logo.png` or the mark for 2.4s, tap to skip. `tools/build-all.mjs` copies brand files into each app's `assets/brand/`.
+- Preview hub dashboard: overlay in `tools/hub/public/index.html` + `hub.js`; tries `/brand/intro.mp4` (muted video, max 12s), then `/brand/logo.png`, then the built-in "DJ" mark. Click or wait to skip.
+- X ACT LE: `src/BrandSplash.jsx`; tries `brand/intro.mp4` (muted video, max 12s), then `brand/logo.png`, then the mark. `tools/build-all.mjs` copies brand files into `x-act-le/public/brand/`.
+- Flutter apps: `lib/widgets/brand_splash.dart` (`BrandGate`, uses `video_player`); plays bundled `assets/brand/intro.mp4` (muted, max 12s, ends on video end), falls back to `assets/brand/logo.png` or the mark for 2.4s if no video. Tap to skip. `tools/build-all.mjs` copies brand files into each app's `assets/brand/`.
 - Brand files supported: `logo.png` (image) and `intro.mp4` / `intro.webm` (video). Real files go in `D-JENN-erate-Apps-Co/brand/`; do not add files to the app copies by hand.
-- Flutter video playback needs the `video_player` package; the Flutter splash shows `logo.png` only until that is added.
-- While no logo/video is in `brand/`, every app shows the built-in "DJ" mark. `tools/verify-all.mjs` waits for the splash to close before taking screenshots.
+- While no logo/video is in `brand/`, every app shows the built-in "DJ" mark. `tools/verify-all.mjs` waits for the splash to close before taking screenshots (longer wait when `brand.video` is present).
 
 ## App notes for agents
 

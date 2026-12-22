@@ -15,7 +15,7 @@ export default function BrandSplash({ onDone }) {
   }, [onDone]);
 
   useEffect(() => {
-    const ms = stage === 'video' ? 6000 : stage === 'image' ? 2400 : 2000;
+    const ms = stage === 'video' ? 12000 : stage === 'image' ? 2400 : 2000;
     timer.current = window.setTimeout(finish, ms);
     return () => window.clearTimeout(timer.current);
   }, [stage, finish]);

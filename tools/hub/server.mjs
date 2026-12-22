@@ -326,11 +326,18 @@ async function statusPayload(req) {
     }
     apps.push({ slug: app.slug, name: app.name, kind: app.kind, ready, note, url });
   }
+  const brand = {
+    logo: fs.existsSync(path.join(brandDir, 'logo.png')),
+    video:
+      fs.existsSync(path.join(brandDir, 'intro.mp4')) ||
+      fs.existsSync(path.join(brandDir, 'intro.webm')),
+  };
   return {
     name: 'D*JENNerate APPS.Co Preview Hub',
     port: PORT,
     host: req.headers.host || `localhost:${PORT}`,
     lan: lanUrls(),
+    brand,
     apps,
   };
 }

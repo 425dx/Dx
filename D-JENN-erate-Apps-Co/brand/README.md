@@ -6,8 +6,8 @@ Company brand assets for the first screen (splash) of every app.
 
 Put the file from Google Drive in this folder with one of these names:
 
-- `logo.png` — company logo image (PNG). Shown for about 2.4 seconds, then the app fades in.
-- `intro.mp4` — company logo video (H.264 MP4, no sound needed). Plays muted, then the app fades in. If it is missing or cannot play, the app falls back to `logo.png`, then to the built-in "DJ" mark.
+- `intro.mp4` — company intro video (H.264 MP4, no sound needed). Plays muted on every app (preview hub, X ACT LE and both Flutter apps), then the app fades out of the splash. If it is missing or cannot play, the app falls back to `logo.png`, then to the built-in "DJ" mark.
+- `logo.png` — company logo image (PNG). Shown for about 2.4 seconds when there is no video, then the app fades in.
 
 Then rebuild:
 
@@ -27,6 +27,6 @@ No logo or video file is in this folder yet. Every app shows the built-in "DJ" m
 
 ## Notes
 
-- The logo image is used by the Flutter apps (`logo.png`) and all web screens.
-- Video playback on web (preview hub and X ACT LE) works with `intro.mp4`. The Flutter apps show `logo.png`; to play a video inside the Flutter apps, the `video_player` package is needed. Ask the agent to add it when the video is here.
+- Video playback uses the `video_player` package in the Flutter apps and a plain HTML video element on the web screens.
+- A tap or click skips the splash at any time.
 - Do not commit large video files to git if you do not want the repo size to grow.

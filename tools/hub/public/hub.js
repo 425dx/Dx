@@ -26,7 +26,7 @@
     logo.hidden = stage !== 'image';
     mark.hidden = stage !== 'mark';
     if (stage === 'video') {
-      arm(6000);
+      arm(12000);
       video.src = '/brand/intro.mp4';
       const playing = video.play();
       if (playing && playing.catch) playing.catch(() => {});
