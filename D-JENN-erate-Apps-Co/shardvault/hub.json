@@ -1,0 +1,9 @@
+{
+  "name": "SHARDVAULT",
+  "icon": "🗄️",
+  "accent": "#7dd3fc",
+  "tag": "Productivity app",
+  "blurb": "Zero-Knowledge Crystal Matrix. Mirrors Dropbox / Google One. Client-Side AES Shard Splitting + Checksum Proof.",
+  "preview": "/previews/shardvault.png",
+  "open": "Open app"
+}

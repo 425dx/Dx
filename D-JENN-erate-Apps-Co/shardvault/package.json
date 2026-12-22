@@ -1,0 +1,9 @@
+{
+  "name": "shardvault",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SHARDVAULT — Productivity app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

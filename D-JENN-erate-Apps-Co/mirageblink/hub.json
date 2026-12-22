@@ -1,0 +1,9 @@
+{
+  "name": "MIRAGEBLINK",
+  "icon": "👓",
+  "accent": "#38f8d2",
+  "tag": "Entertainment app",
+  "blurb": "AR Visor HUD. Mirrors Snapchat. Gesture Filters + Persistent Geo-AR Drops.",
+  "preview": "/previews/mirageblink.png",
+  "open": "Open app"
+}

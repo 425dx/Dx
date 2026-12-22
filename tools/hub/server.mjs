@@ -6,6 +6,7 @@
 //   pubspec.yaml              -> Flutter web app, served from build/web
 //   public/manifest.json      -> Chrome extension, served from dist/ with an install guide page
 //   server/index.js           -> web app with its own API: dist/ plus /api proxied to the app server
+//   src/app.html              -> static HTML app (own build script inlines the brand splash), served from dist/
 //   package.json (other)      -> web app, served from dist/
 // Optional app info: <slug>/hub.json { name, tag, blurb, icon, accent, preview, open }.
 //
@@ -61,6 +62,7 @@ const DEFAULT_TAGS = {
   flutter: 'Flutter app',
   extension: 'Chrome extension',
   api: 'Web app + API',
+  static: 'Static web app',
   web: 'Web app',
 };
 

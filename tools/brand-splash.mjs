@@ -34,6 +34,7 @@ export function discoverApps() {
       let kind = 'web';
       if (fs.existsSync(path.join(dir, 'public', 'manifest.json'))) kind = 'extension';
       else if (fs.existsSync(path.join(dir, 'server', 'index.js'))) kind = 'api';
+      else if (fs.existsSync(path.join(dir, 'src', 'app.html'))) kind = 'static';
       apps.push({ slug: entry.name, dir, kind });
     }
   }
@@ -80,6 +81,23 @@ export function splashFiles(app) {
     ];
   }
   const srcDir = path.join(app.dir, 'src');
+  if (app.kind === 'static') {
+    // Plain HTML apps: the static splash template is synced into src/ and the app build
+    // script inlines it before the app HTML.
+    return [
+      {
+        key: 'static-html',
+        template: path.join(splashTemplateDir, 'web-static', 'splash.html'),
+        target: path.join(srcDir, 'splash.html'),
+      },
+      {
+        key: 'static-js',
+        template: path.join(splashTemplateDir, 'web-static', 'brand-splash.js'),
+        target: path.join(srcDir, 'brand-splash.js'),
+      },
+      { key: 'web-css', template: path.join(splashTemplateDir, 'web', 'brand-splash.css'), target: path.join(srcDir, 'brand-splash.css') },
+    ];
+  }
   const jsxTarget = path.join(srcDir, 'BrandSplash.jsx');
   if (!fs.existsSync(srcDir) || !fs.existsSync(jsxTarget)) return [];
   return [
@@ -125,6 +143,7 @@ function sourceUsesSplash(app) {
     }
     return false;
   }
+  if (app.kind === 'static') return fs.existsSync(path.join(app.dir, 'src', 'app.html'));
   const srcDir = path.join(app.dir, 'src');
   if (!fs.existsSync(srcDir)) return false;
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
@@ -149,6 +168,11 @@ export function brandSplashProblems() {
     if (app.kind === 'flutter') {
       const target = path.join(app.dir, 'lib', 'widgets', 'brand_splash.dart');
       if (!fs.existsSync(target)) problems.push(`${app.slug}: missing lib/widgets/brand_splash.dart`);
+    } else if (app.kind === 'static') {
+      const builtIndex = path.join(distDirFor(app), 'index.html');
+      if (fs.existsSync(builtIndex) && !fs.readFileSync(builtIndex, 'utf8').includes('id="brand-splash"')) {
+        problems.push(`${app.slug}: built app does not include the brand splash`);
+      }
     } else {
       const jsx = path.join(app.dir, 'src', 'BrandSplash.jsx');
       if (!fs.existsSync(jsx)) problems.push(`${app.slug}: missing src/BrandSplash.jsx (add the shared BrandSplash to this app)`);

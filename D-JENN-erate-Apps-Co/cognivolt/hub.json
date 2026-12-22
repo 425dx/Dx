@@ -1,0 +1,9 @@
+{
+  "name": "COGNIVOLT",
+  "icon": "🧠",
+  "accent": "#00f5ff",
+  "tag": "AI app",
+  "blurb": "Neural Orbital Console. Mirrors ChatGPT. 3-Agent Swarm Mode + Encrypted Graph Export.",
+  "preview": "/previews/cognivolt.png",
+  "open": "Open app"
+}

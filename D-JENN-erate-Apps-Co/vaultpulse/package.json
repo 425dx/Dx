@@ -1,0 +1,9 @@
+{
+  "name": "vaultpulse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VAULTPULSE — Productivity app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

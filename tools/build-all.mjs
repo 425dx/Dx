@@ -4,7 +4,7 @@
 //
 // Apps are discovered from D-JENN-erate-Apps-Co/<slug>/:
 //   pubspec.yaml  -> Flutter web app (built with --base-href /apps/<slug>/)
-//   package.json  -> npm app (runs "npm run build")
+//   package.json  -> npm app (runs "npm run build"; static apps have src/app.html)
 // Before each build, brand files (brand/logo.png, brand/intro.mp4) are copied into the app and
 // the shared D*JENNerate splash template (brand/splash/) is synced into the app.
 import { spawnSync } from 'node:child_process';
@@ -72,7 +72,10 @@ for (const app of discoverApps().filter((item) => want(item.slug))) {
       run(flutterBin, ['build', 'web', '--base-href', `/apps/${app.slug}/`], app.dir);
       console.log(`Built ${app.slug} -> D-JENN-erate-Apps-Co/${app.slug}/build/web`);
     } else {
-      if (!fs.existsSync(path.join(app.dir, 'node_modules'))) {
+      const pkg = JSON.parse(fs.readFileSync(path.join(app.dir, 'package.json'), 'utf8'));
+      const hasDeps =
+        Object.keys(pkg.dependencies || {}).length + Object.keys(pkg.devDependencies || {}).length > 0;
+      if (hasDeps && !fs.existsSync(path.join(app.dir, 'node_modules'))) {
         run('npm', ['install', '--no-audit', '--no-fund'], app.dir);
       }
       run('npm', ['run', 'build'], app.dir);

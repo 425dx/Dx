@@ -1,0 +1,9 @@
+{
+  "name": "KINETINOTE",
+  "icon": "📝",
+  "accent": "#facc15",
+  "tag": "Productivity app",
+  "blurb": "Tactile Spatial Corkboard. Mirrors Notion AI. Local-First Encrypted Markdown + Auto-Task Bundler.",
+  "preview": "/previews/kinetinote.png",
+  "open": "Open app"
+}

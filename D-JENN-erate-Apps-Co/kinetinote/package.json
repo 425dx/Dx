@@ -1,0 +1,9 @@
+{
+  "name": "kinetinote",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KINETINOTE — Productivity app in the D*JENNerate APPS.Co 20X suite.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "VERIDEX",
+  "icon": "🔎",
+  "accent": "#2dd4bf",
+  "tag": "AI app",
+  "blurb": "Citation Constellation Web. Mirrors Perplexity. Adversarial Fact-Check + Dissenting Source Radar.",
+  "preview": "/previews/veridex.png",
+  "open": "Open app"
+}

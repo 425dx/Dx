@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>D*JENNerate Apps.Co — 20X Flagship Suite &amp; Trial Center</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --dj-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --dj-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --dj-font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --dj-text-primary: #f4f7ff;
+      --dj-text-muted: #9aa4c2;
+      --app-bg: #04070d;
+      --app-surface: rgba(9, 16, 28, 0.84);
+      --app-border: rgba(0, 245, 255, 0.36);
+      --app-accent: #00f5ff;
+      --app-accent-2: #38bdf8;
+      --app-glow: 0 0 28px rgba(0, 245, 255, 0.25);
+      --app-radius: 18px;
+      --dj-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body.djenn-suite-body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1100px 540px at 15% -5%, color-mix(in srgb, var(--app-accent) 15%, transparent), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, color-mix(in srgb, var(--app-accent-2) 14%, transparent), transparent 60%),
+        var(--app-bg);
+      color: var(--dj-text-primary);
+      font-family: var(--dj-font-ui);
+      transition: background 380ms var(--dj-ease-snap);
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    /* 20 Exotic Micro-UI Themes */
+    [data-app-theme="cognivolt"] { --app-bg: #04070d; --app-surface: rgba(9,16,28,0.85); --app-border: rgba(0,245,255,0.38); --app-accent: #00f5ff; --app-accent-2: #a855f7; --app-glow: 0 0 28px rgba(0,245,255,0.28); }
+    [data-app-theme="voltreel"] { --app-bg: #07030f; --app-surface: rgba(24,10,40,0.86); --app-border: rgba(255,43,214,0.44); --app-accent: #ff2bd6; --app-accent-2: #a3ff12; --app-glow: 0 0 28px rgba(255,43,214,0.28); }
+    [data-app-theme="cathodix"] { --app-bg: #050805; --app-surface: rgba(14,18,12,0.9); --app-border: rgba(255,176,0,0.45); --app-accent: #ffb000; --app-accent-2: #2eff7b; --app-glow: 0 0 26px rgba(255,176,0,0.26); }
+    [data-app-theme="chromavault"] { --app-bg: #0a0c14; --app-surface: rgba(255,255,255,0.08); --app-border: rgba(215,232,255,0.4); --app-accent: #e2f1ff; --app-accent-2: #c084fc; --app-glow: 0 0 28px rgba(192,132,252,0.26); }
+    [data-app-theme="vaultpulse"] { --app-bg: #050508; --app-surface: rgba(16,14,20,0.84); --app-border: rgba(255,30,66,0.46); --app-accent: #ff1e42; --app-accent-2: #10b981; --app-glow: 0 0 28px rgba(255,30,66,0.28); }
+    [data-app-theme="sonovolt"] { --app-bg: #090612; --app-surface: rgba(20,14,34,0.88); --app-border: rgba(245,196,81,0.44); --app-accent: #f5c451; --app-accent-2: #9d4edd; --app-glow: 0 0 28px rgba(245,196,81,0.26); }
+    [data-app-theme="mirageblink"] { --app-bg: #030a0c; --app-surface: rgba(6,24,28,0.75); --app-border: rgba(56,248,210,0.42); --app-accent: #38f8d2; --app-accent-2: #b8ff3b; --app-glow: 0 0 24px rgba(56,248,210,0.26); }
+    [data-app-theme="magnetiq"] { --app-bg: #080618; --app-surface: rgba(18,14,42,0.86); --app-border: rgba(235,168,154,0.42); --app-accent: #eba89a; --app-accent-2: #818cf8; --app-glow: 0 0 28px rgba(235,168,154,0.26); }
+    [data-app-theme="glottpulse"] { --app-bg: #0a0414; --app-surface: rgba(22,10,40,0.9); --app-border: rgba(184,51,255,0.52); --app-accent: #ffe600; --app-accent-2: #b833ff; --app-glow: 0 0 26px rgba(184,51,255,0.34); }
+    [data-app-theme="splicekinetix"] { --app-bg: #090a0c; --app-surface: rgba(24,26,30,0.92); --app-border: rgba(255,94,26,0.5); --app-accent: #ff5e1a; --app-accent-2: #ffd166; --app-glow: 0 0 28px rgba(255,94,26,0.28); }
+    [data-app-theme="artifexium"] { --app-bg: #0c0907; --app-surface: rgba(26,18,14,0.88); --app-border: rgba(251,146,60,0.46); --app-accent: #fb923c; --app-accent-2: #38bdf8; --app-glow: 0 0 28px rgba(251,146,60,0.28); }
+    [data-app-theme="veridex"] { --app-bg: #040b10; --app-surface: rgba(8,22,30,0.86); --app-border: rgba(45,212,191,0.45); --app-accent: #2dd4bf; --app-accent-2: #60a5fa; --app-glow: 0 0 28px rgba(45,212,191,0.28); }
+    [data-app-theme="kinetinote"] { --app-bg: #09090b; --app-surface: rgba(24,24,27,0.88); --app-border: rgba(244,244,245,0.34); --app-accent: #facc15; --app-accent-2: #a1a1aa; --app-glow: 0 0 26px rgba(250,204,21,0.22); }
+    [data-app-theme="prismatix"] { --app-bg: #0b0614; --app-surface: rgba(26,12,46,0.86); --app-border: rgba(244,114,182,0.45); --app-accent: #f472b6; --app-accent-2: #22d3ee; --app-glow: 0 0 28px rgba(244,114,182,0.28); }
+    [data-app-theme="voxforge"] { --app-bg: #050a14; --app-surface: rgba(12,20,38,0.88); --app-border: rgba(96,165,250,0.46); --app-accent: #60a5fa; --app-accent-2: #34d399; --app-glow: 0 0 28px rgba(96,165,250,0.28); }
+    [data-app-theme="shardvault"] { --app-bg: #05080f; --app-surface: rgba(12,20,34,0.86); --app-border: rgba(125,211,252,0.44); --app-accent: #7dd3fc; --app-accent-2: #818cf8; --app-glow: 0 0 28px rgba(125,211,252,0.28); }
+    [data-app-theme="nocturneflux"] { --app-bg: #0c0305; --app-surface: rgba(26,8,12,0.9); --app-border: rgba(244,63,94,0.48); --app-accent: #f43f5e; --app-accent-2: #fbbf24; --app-glow: 0 0 28px rgba(244,63,94,0.3); }
+    [data-app-theme="mythosbox"] { --app-bg: #04091a; --app-surface: rgba(10,20,52,0.88); --app-border: rgba(56,189,248,0.48); --app-accent: #38bdf8; --app-accent-2: #fde047; --app-glow: 0 0 28px rgba(56,189,248,0.28); }
+    [data-app-theme="kaijuvision"] { --app-bg: #0d0602; --app-surface: rgba(28,14,4,0.9); --app-border: rgba(249,115,22,0.52); --app-accent: #f97316; --app-accent-2: #ec4899; --app-glow: 0 0 28px rgba(249,115,22,0.3); }
+    [data-app-theme="nexusarcade"] { --app-bg: #040c08; --app-surface: rgba(8,26,18,0.88); --app-border: rgba(52,211,153,0.5); --app-accent: #34d399; --app-accent-2: #facc15; --app-glow: 0 0 28px rgba(52,211,153,0.28); }
+
+    .djenn-app-shell {
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: var(--app-radius);
+      box-shadow: var(--app-glow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Kinetic Machine Header */
+    .dj-machine-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(6, 8, 15, 0.94);
+      border-bottom: 1px solid var(--app-border);
+      backdrop-filter: blur(16px);
+    }
+    .dj-gear { width: 28px; height: 28px; color: var(--app-accent); animation: dj-gear-shake 2.4s linear infinite; }
+    .dj-gear--rev { width: 20px; height: 20px; color: var(--app-accent-2); animation: dj-gear-rev 1.8s linear infinite; }
+    .dj-piston-chamber { position: relative; width: 42px; height: 24px; border: 1.5px solid rgba(255,255,255,0.16); border-radius: 6px; background: #0b0e18; overflow: hidden; }
+    .dj-piston-rod { position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; border-radius: 3px; background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2)); box-shadow: 0 0 10px var(--app-accent); animation: dj-piston-pump 0.75s ease-in-out infinite alternate; }
+    .dj-spark-arc { width: 28px; height: 18px; stroke: var(--app-accent); fill: none; stroke-width: 2.2; filter: drop-shadow(0 0 6px var(--app-accent)); animation: dj-tesla-buzz 0.22s steps(2, end) infinite; }
+
+    @keyframes dj-gear-shake { 0%{transform:rotate(0deg) translate(0,0)} 25%{transform:rotate(90deg) translate(0.6px,-0.6px)} 50%{transform:rotate(180deg) translate(-0.6px,0.6px)} 75%{transform:rotate(270deg) translate(0.5px,0.4px)} 100%{transform:rotate(360deg) translate(0,0)} }
+    @keyframes dj-gear-rev { from{transform:rotate(360deg)} to{transform:rotate(0deg)} }
+    @keyframes dj-piston-pump { from{transform:translateX(0)} to{transform:translateX(19px)} }
+    @keyframes dj-tesla-buzz { 0%{opacity:1;transform:translateY(0)} 50%{opacity:0.55;transform:translateY(-1px)} 100%{opacity:1;transform:translateY(1px)} }
+
+    .crt-scanlines {
+      background: repeating-linear-gradient(to bottom, rgba(255,176,0,0.06) 0px, rgba(255,176,0,0.06) 1px, transparent 1px, transparent 3px);
+      pointer-events: none;
+    }
+
+    .prism-card { transition: transform 360ms var(--dj-ease-snap); transform-style: preserve-3d; }
+    .prism-card:hover { transform: perspective(800px) rotateY(4deg) rotateX(2deg); }
+
+    .dj-iconic-window {
+      background: var(--app-surface);
+      border: 1px solid var(--app-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--app-glow);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .dj-iconic-window:hover { transform: translateY(-2px); }
+
+    .dj-gov-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(8, 11, 20, 0.94);
+      border: 1px solid var(--app-border);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), var(--app-glow);
+      backdrop-filter: blur(18px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (max-width: 640px) {
+      .dj-machine-header { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .dj-gov-bar { left: 6px; right: 6px; bottom: 6px; }
+    }
+  </style>
+</head>
+<body class="djenn-suite-body antialiased" data-app-theme="cognivolt">
+
+  <!-- D*JENNerate Kinetic Machine Header -->
+  <header class="dj-machine-header">
+    <div class="flex items-center gap-2">
+      <svg class="dj-gear" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9.4 4.6-1.7.3a7.6 7.6 0 0 1-.8 1.9l1 1.4-1.8 1.8-1.4-1a7.6 7.6 0 0 1-1.9.8l-.3 1.7h-2.6l-.3-1.7a7.6 7.6 0 0 1-1.9-.8l-1.4 1-1.8-1.8 1-1.4a7.6 7.6 0 0 1-.8-1.9l-1.7-.3v-2.6l1.7-.3a7.6 7.6 0 0 1 .8-1.9l-1-1.4 1.8-1.8 1.4 1a7.6 7.6 0 0 1 1.9-.8l.3-1.7h2.6l.3 1.7a7.6 7.6 0 0 1 1.9.8l1.4-1 1.8 1.8-1 1.4a7.6 7.6 0 0 1 .8 1.9l1.7.3v2.6Z"/>
+      </svg>
+      <svg class="dj-gear dj-gear--rev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm9.4 4.6-1.7.3a7.6 7.6 0 0 1-.8 1.9l1 1.4-1.8 1.8-1.4-1a7.6 7.6 0 0 1-1.9.8l-.3 1.7h-2.6l-.3-1.7a7.6 7.6 0 0 1-1.9-.8l-1.4 1-1.8-1.8 1-1.4a7.6 7.6 0 0 1-.8-1.9l-1.7-.3v-2.6l1.7-.3a7.6 7.6 0 0 1 .8-1.9l-1-1.4 1.8-1.8 1.4 1a7.6 7.6 0 0 1 1.9-.8l.3-1.7h2.6l.3 1.7a7.6 7.6 0 0 1 1.9.8l1.4-1 1.8 1.8-1 1.4a7.6 7.6 0 0 1 .8 1.9l1.7.3v2.6Z"/>
+      </svg>
+      <span class="hidden md:inline text-[10px] font-mono uppercase tracking-widest text-slate-400">425dx/Dx • Private Repo</span>
+    </div>
+
+    <div class="flex items-center justify-center gap-3">
+      <div class="dj-piston-chamber" aria-hidden="true"><div class="dj-piston-rod"></div></div>
+      <div class="text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2">
+          <span class="font-black tracking-wider text-base sm:text-lg text-white">D*JENNerate Apps.Co</span>
+          <span id="headerAppBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border" style="border-color:var(--app-border);color:var(--app-accent)">20X SUITE</span>
+        </div>
+        <p class="text-[11px] text-slate-400">Owner: David Jennings &bull; 20-App Exotic Mirror Portfolio &amp; Trial Center</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700">
+        <svg class="dj-spark-arc" viewBox="0 0 32 20" aria-hidden="true">
+          <polyline points="1,10 8,4 14,15 21,3 26,13 31,9" />
+        </svg>
+        <button id="btnViewMode" type="button" class="text-xs font-bold text-white hover:opacity-80">Creator View (20)</button>
+      </div>
+      <button id="btnOpenConcierge" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 border border-white/15 text-white">Concierge</button>
+    </div>
+  </header>
+
+  <!-- Category Filter + 20-App Launcher Strip -->
+  <nav class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-1 space-y-2">
+    <div id="catFilterBar" class="flex flex-wrap items-center gap-1.5"></div>
+    <div id="appNavStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-2 space-y-5">
+    <!-- Creator View Drawer -->
+    <section id="creatorViewPanel" class="hidden space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-black text-white">Creator View — 20 Iconic Project Windows</h2>
+          <p class="text-xs text-slate-400">Inspect Before-Edit vs. After-Edit state, exotic UI specs, and Google Pay funnels across all 20 apps.</p>
+        </div>
+        <button id="btnCloseCreatorView" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-200">Back to Live App</button>
+      </div>
+      <div id="creatorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Active Playable App Stage -->
+    <section id="activeAppStage" class="djenn-app-shell p-4 sm:p-6 min-h-[520px]"></section>
+  </main>
+
+  <!-- 5-Agent Governance Bar -->
+  <aside class="dj-gov-bar" aria-label="5-Agent Governance Bar">
+    <div class="flex flex-wrap items-center gap-1.5" id="govAgentPills">
+      <button type="button" data-agent="pm" class="gov-pill px-2.5 py-1 rounded-full text-[11px] font-mono border border-cyan-400/50 bg-cyan-500/15 text-white">01·PM Orchestrator</button>
+      <button type="button" data-agent="qa" class="gov-pill px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-white/5 text-slate-300">02·Release QA</button>
+      <button type="button" data-agent="viral" class="gov-pill px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-white/5 text-slate-300">03·Viral Producer</button>
+      <button type="button" data-agent="gpay" class="gov-pill px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-white/5 text-slate-300">04·GPay Strategist</button>
+      <button type="button" data-agent="concierge" class="gov-pill px-2.5 py-1 rounded-full text-[11px] font-mono border border-white/15 bg-white/5 text-slate-300">05·Concierge</button>
+    </div>
+    <div id="govStatusText" class="text-[11px] font-mono text-slate-400 truncate max-w-full sm:max-w-md">
+      PM Orchestrator: All 20 mirror apps &amp; exotic micro-UIs active in Trial Center.
+    </div>
+  </aside>
+
+  <!-- Unified Google Pay Checkout Modal -->
+  <div id="gpayModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md djenn-app-shell p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest" style="color:var(--app-accent)">D*JENNerate Apps.Co • Google Pay</span>
+          <h3 id="gpayTitle" class="text-lg font-black text-white mt-0.5">Unlock Pro Pass</h3>
+        </div>
+        <button id="btnCloseGpay" type="button" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold">&times;</button>
+      </div>
+      <div class="p-3.5 rounded-xl bg-black/50 border border-white/10 space-y-2">
+        <div class="flex justify-between text-sm font-bold text-white">
+          <span id="gpayTierName">Pro Pass</span>
+          <span id="gpayTierPrice" style="color:var(--app-accent)">$19.99</span>
+        </div>
+        <p id="gpayTierDesc" class="text-xs text-slate-400">Instant unlock with zero hidden fees.</p>
+      </div>
+      <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-400/35 cursor-pointer">
+        <input id="gpayBumpCheck" type="checkbox" class="mt-0.5 w-4 h-4" />
+        <div class="flex-1 text-xs">
+          <div class="flex justify-between font-bold text-amber-300">
+            <span id="gpayBumpName">+ Order Bump Add-On</span>
+            <span id="gpayBumpPrice">+$4.99</span>
+          </div>
+          <p id="gpayBumpDesc" class="text-[11px] text-slate-300 mt-0.5">Creator pack &amp; priority boost.</p>
+        </div>
+      </label>
+      <div class="flex justify-between items-center text-sm font-bold border-t border-white/10 pt-3">
+        <span class="text-slate-300">Total Due</span>
+        <span id="gpayTotal" class="text-lg font-black text-white">$19.99</span>
+      </div>
+      <button id="btnConfirmGpay" type="button" class="w-full py-3 rounded-xl bg-white text-black font-black text-sm flex items-center justify-center gap-2 hover:bg-slate-200 transition">
+        <span class="px-1.5 py-0.5 rounded bg-black text-white text-xs">G Pay</span>
+        <span>Pay Now (Test Mode)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Visitor Concierge Modal -->
+  <div id="conciergeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md djenn-app-shell p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-white">5-Agent Visitor Concierge</h3>
+        <button id="btnCloseConcierge" type="button" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300">Public visitors access the Trial Center only. Private repo <code class="text-cyan-300">425dx/Dx</code> permissions remain locked to Owner David Jennings.</p>
+      <form id="conciergeForm" class="space-y-2.5">
+        <input id="conciergeName" type="text" required placeholder="Your Name or Handle" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />
+        <input id="conciergeEmail" type="email" required placeholder="Email for Early-Access Updates" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white" />
+        <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs text-black" style="background:var(--app-accent)">Register for D*JENNerate Drops</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 border border-cyan-400/50 text-xs font-bold text-white shadow-xl"></div>
+
+  <script>
+    (function () {
+      const mem = {};
+      const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { mem[k] = String(v); try { localStorage.setItem(k, String(v)); } catch (e) {} }
+      };
+
+      const APPS = [
+        // Original 10 Top Marketed Mirrors
+        { id: 'cognivolt', cat: 'AI', num: '01', name: 'COGNIVOLT', mirror: 'ChatGPT', ui: 'Neural Orbital Console', hook: '3-Agent Swarm Mode + Encrypted Graph Export', tier: { name: 'One-Time Volt Pass', price: 19.99, desc: 'Unlimited 3-Agent Swarms & Encrypted JSON Exports' }, bump: { name: '50+ Founder Prompt Pack', price: 4.99, desc: 'Battle-tested swarm prompts for rapid launches' }, before: 'Single-column linear chat box.', after: 'Obsidian radial orbital ring running Architect, Contrarian & Hustler simultaneously.' },
+        { id: 'voltreel', cat: 'Entertainment', num: '02', name: 'VOLTREEL', mirror: 'TikTok', ui: 'Magnetic Split-Prism Feed', hook: '1-Tap Stem Remix + 85% Creator Rev-Share', tier: { name: 'Studio Pass', price: 14.99, desc: 'Pro stem isolation & 85% instant creator payouts' }, bump: { name: 'Creator Boost Tokens (10x)', price: 2.99, desc: 'Push clips into Prism Discovery orbit' }, before: 'Flat vertical video scroll.', after: '3D split-prism feed flipping between Watch, Web Audio Stems & Shoppable Card.' },
+        { id: 'cathodix', cat: 'Entertainment', num: '03', name: 'CATHODIX', mirror: 'YouTube', ui: 'Zero-Gravity Theatre Deck', hook: 'Native AI Sponsor-Skip + Synced Watch-Party', tier: { name: 'Watch-Party Pro (Annual)', price: 9.99, desc: 'Ad-free 4K CRT deck, AI Sponsor-Skip & 100-seat Watch-Parties' }, bump: { name: 'Super-Sparks Tip Pack', price: 3.99, desc: 'Trigger phosphor spark bursts in live chat' }, before: 'Standard 16:9 player with mid-roll ads.', after: 'CRT phosphor player with tactile Arc Chapter Scrub-Dial & auto sponsor jump.' },
+        { id: 'chromavault', cat: 'Entertainment', num: '04', name: 'CHROMAVAULT', mirror: 'Instagram', ui: 'Liquid-Glass Bento Mosaic', hook: 'Chronological Toggle + 1-Tap LUT Shop', tier: { name: 'Pro Portfolio Pass', price: 12.99, desc: 'Zero-compression RAW tiles & analytics' }, bump: { name: 'Iridescent LUT Preset Pack', price: 4.99, desc: '6 studio color grades (85% to creator)' }, before: 'Algorithmic compressed photo feed.', after: 'Breathing liquid-glass bento mosaic with interactive Before/After peel slider.' },
+        { id: 'vaultpulse', cat: 'Productivity', num: '05', name: 'VAULTPULSE', mirror: 'WhatsApp', ui: 'Stealth Capsule Stream', hook: 'Offline Mesh-Relay + Slide-to-Burn + 1% Escrow', tier: { name: 'Mesh & Backup Pro (Annual)', price: 7.99, desc: '8-hop BLE/Wi-Fi Direct relay & zero-knowledge backup' }, bump: { name: 'Priority Escrow Shield', price: 1.99, desc: 'Instant split-bill escrow protection' }, before: 'Standard cloud chat bubbles.', after: 'Frosted stealth capsules with live Mesh toggle & Dead-Man Burn slider.' },
+        { id: 'sonovolt', cat: 'Entertainment', num: '06', name: 'SONOVOLT', mirror: 'Spotify', ui: 'Turntable-Synth Horizon', hook: 'Real-Time AI 4-Stem Splitter + Crossfader', tier: { name: 'Stem-Deck Pro (One-Time)', price: 14.99, desc: 'Live Vocals/Bass/Drums/Synth isolation on any track' }, bump: { name: 'Hi-Fi Cloud Sync (1 Mo)', price: 2.99, desc: 'Lossless stem presets across devices' }, before: 'Static play/pause audio bar.', after: 'Vinyl-gold & ultraviolet reactive synth deck with live 4-stem faders.' },
+        { id: 'mirageblink', cat: 'Entertainment', num: '07', name: 'MIRAGEBLINK', mirror: 'Snapchat', ui: 'AR Visor HUD', hook: 'Gesture Filters + Persistent Geo-AR Drops', tier: { name: 'AR Creator Lens Studio', price: 9.99, desc: 'Custom shader HUD + unlimited 3D Geo-AR pins' }, bump: { name: '50x Geo-Drop Holo-Pins', price: 1.99, desc: 'Drop persistent 3D notes at real GPS coords' }, before: 'Menu-heavy camera screen.', after: 'Cyberpunk AR HUD with Blink/Smirk/Peace/Overdrive triggers & GPS radar.' },
+        { id: 'magnetiq', cat: 'Entertainment', num: '08', name: 'MAGNETIQ', mirror: 'Tinder', ui: 'Gravity-Well Radar', hook: '5-Min AI Banter Test + D.E.A.D@$$ Verified', tier: { name: 'Orbit Unlimited (Monthly)', price: 19.99, desc: 'Unlimited gravity pulls & full AI banter pre-checks' }, bump: { name: 'Super-Gravity + Vibe Check', price: 4.99, desc: 'Priority core orbit & OSINT badge' }, before: 'Endless left/right card stack.', after: 'Rose-gold orbital radar where pulling profiles into core tests banter first.' },
+        { id: 'glottpulse', cat: 'Productivity', num: '09', name: 'GLOTTPULSE', mirror: 'Duolingo', ui: 'Arcade Neuro-Board', hook: 'Street-Slang Mode + Streak-Staking Pool', tier: { name: 'Lifetime Neuro-Pass', price: 24.99, desc: 'All street-slang dialects, voice roleplay & offline synth' }, bump: { name: '7-Day Streak-Stake Pool', price: 5.00, desc: 'Stake $5; hit 7 days to split forfeited pot' }, before: 'Text-only textbook drills.', after: 'Neon pinball arcade board with Web Audio synth hits & live dialect roleplay.' },
+        { id: 'splicekinetix', cat: 'Productivity', num: '10', name: 'SPLICEKINETIX', mirror: 'CapCut', ui: 'Magnetic Beat-Blade', hook: 'Zero-Watermark 4K + Viral Hook Analyzer', tier: { name: 'Studio Forever Pass', price: 29.99, desc: 'Beats recurring subs: 4K export, Auto-B-Roll & Hook AI' }, bump: { name: 'Viral FX & LUT Bundle', price: 5.99, desc: '24 transient glitch & kinetic text presets' }, before: 'Cluttered horizontal timeline.', after: 'Single-thumb circular Beat-Blade wheel snapping cuts to audio transients.' },
+
+        // New 10 Top Productivity, Entertainment & AI Mirrors
+        { id: 'artifexium', cat: 'AI', num: '11', name: 'ARTIFEXIUM', mirror: 'Claude', ui: 'Split-Cortex Loom', hook: 'Zero-Limit Context Folding + Live Artifact Export', tier: { name: 'One-Time Loom Pass', price: 19.99, desc: 'Unlimited long-context synthesis & instant HTML/MD artifact export' }, bump: { name: 'Pro Component Library', price: 4.99, desc: '40+ ready-to-render interactive artifact templates' }, before: 'Static text-only response stream.', after: 'Dual-pane Split-Cortex Loom rendering live HTML/UI artifacts as you type.' },
+        { id: 'veridex', cat: 'AI', num: '12', name: 'VERIDEX', mirror: 'Perplexity', ui: 'Citation Constellation Web', hook: 'Adversarial Fact-Check + Dissenting Source Radar', tier: { name: 'Research Vault Pass', price: 14.99, desc: 'Deep citation graphs & unbiased counter-claim synthesis' }, bump: { name: 'Deep-Crawl Pack (100x)', price: 3.99, desc: 'Multi-hop academic & primary source verification' }, before: 'Flat list of blue search links.', after: 'Interactive radial Citation Constellation with confidence & counter-claim nodes.' },
+        { id: 'kinetinote', cat: 'Productivity', num: '13', name: 'KINETINOTE', mirror: 'Notion AI', ui: 'Tactile Spatial Corkboard', hook: 'Local-First Encrypted Markdown + Auto-Task Bundler', tier: { name: 'Lifetime Workspace Pass', price: 16.99, desc: 'Unlimited spatial boards, Kanban morphing & local vault' }, bump: { name: 'Founder OS Templates', price: 4.99, desc: '12 pre-wired launch, sprint & revenue trackers' }, before: 'Nested text pages with rigid tables.', after: 'Magnetic spatial corkboard with live Kanban-to-Wiki morphing & radial actions.' },
+        { id: 'prismatix', cat: 'AI', num: '14', name: 'PRISMATIX', mirror: 'Canva AI', ui: 'Vector Alchemy Studio', hook: '1-Click Aspect Morph + Commercial SVG Export', tier: { name: 'Studio Forever Pass', price: 24.99, desc: 'Unlimited vector synthesis, brand kits & 4K poster export' }, bump: { name: 'Kinetic Shader Packs', price: 5.99, desc: '20 holographic gradient & SVG mesh presets' }, before: 'Template-locked drag-and-drop canvas.', after: 'Floating radial color/layout wheel generating instant commercial SVG posters.' },
+        { id: 'voxforge', cat: 'AI', num: '15', name: 'VOXFORGE', mirror: 'ElevenLabs', ui: 'Harmonic Pitch-Ribbon Console', hook: 'Zero-Credit Local Synth & Voice-Design Lab', tier: { name: 'Voice-Lab Pass', price: 14.99, desc: 'Unlimited timbre sculpting, cadence curves & WAV export' }, bump: { name: 'SFX & Stinger Vault', price: 4.99, desc: '50+ broadcast-ready risers, hits & sonic logos' }, before: 'Credit-metered text-to-speech box.', after: 'Tactile oscilloscope ribbon warping pitch, timbre & cadence via Web Audio.' },
+        { id: 'shardvault', cat: 'Productivity', num: '16', name: 'SHARDVAULT', mirror: 'Dropbox / Google One', ui: 'Zero-Knowledge Crystal Matrix', hook: 'Client-Side AES Shard Splitting + Checksum Proof', tier: { name: 'Sovereign Vault (Annual)', price: 9.99, desc: 'Client-side file sharding & encrypted dead-drop sharing' }, bump: { name: 'Dead-Drop Link Pack', price: 2.99, desc: 'Self-destructing burn-after-read file links' }, before: 'Plain folder tree with opaque cloud sync.', after: 'Glowing geometric shard matrix splitting & verifying files locally.' },
+        { id: 'nocturneflux', cat: 'Entertainment', num: '17', name: 'NOCTURNEFLUX', mirror: 'Netflix', ui: 'Cinematic Depth Carousel', hook: 'Cross-Platform Watchlist + Mood-Dial Recommender', tier: { name: 'Concierge Pass (Annual)', price: 11.99, desc: 'Zero-scroll mood-dial curation & indie premiere access' }, bump: { name: 'Indie Premiere Tickets', price: 3.99, desc: 'Early-access virtual screening room pass' }, before: 'Endless algorithmic poster rows.', after: '3D-tilted depth carousel with ambient color-bleed & instant Mood-Dial.' },
+        { id: 'mythosbox', cat: 'Entertainment', num: '18', name: 'MYTHOSBOX', mirror: 'Disney+', ui: 'Storybook Vault Portal', hook: 'Live Family Lore & Interactive Trivia Sync', tier: { name: 'Family Portal Pass (Annual)', price: 9.99, desc: 'Interactive lore overlays, kid-safe lock-dial & co-watch trivia' }, bump: { name: 'Interactive Lore Packs', price: 2.99, desc: 'Unlockable universe trivia & easter-egg quests' }, before: 'Static franchise hub tiles.', after: 'Holographic storybook portal with live synced trivia & parental dial.' },
+        { id: 'kaijuvision', cat: 'Entertainment', num: '19', name: 'KAIJUVISION', mirror: 'Crunchyroll', ui: 'Manga-Panel Kinetic Deck', hook: 'Tap-to-Translate Japanese Slang & Sakuga Scrubber', tier: { name: 'Sakuga Pro (Annual)', price: 12.99, desc: 'Frame-by-frame sakuga scrubber & live idiom footnotes' }, bump: { name: 'Collector Art-Card Drops', price: 3.99, desc: 'Limited kinetic manga-panel digital cards' }, before: 'Standard subtitle video player.', after: 'Skewed manga-panel framing with neon kanji telemetry & slang popovers.' },
+        { id: 'nexusarcade', cat: 'Entertainment', num: '20', name: 'NEXUSARCADE', mirror: 'Roblox / MONOPOLY GO!', ui: 'Holographic Dice & World Forge', hook: '85% Creator World-Share + Zero Pay-to-Win Gate', tier: { name: 'World-Forge Creator Pass', price: 14.99, desc: 'Build & monetize custom mini-worlds at 85% rev-share' }, bump: { name: 'Arcade Token Bundle', price: 4.99, desc: 'Unlock rare tabletop skins & tournament entries' }, before: 'Pay-to-win energy timers.', after: 'Glowing cyber-tabletop board with instant playable dice/reflex mini-games.' }
+      ];
+
+      let activeAppId = 'cognivolt';
+      let activeCat = 'All';
+      let creatorOpen = false;
+      let unlockedApps = {};
+      try { unlockedApps = JSON.parse(store.get('dj_unlocked') || '{}'); } catch (e) {}
+
+      let audioCtx = null;
+      function playSynth(freq = 520, dur = 0.12, type = 'triangle') {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._tm);
+        t._tm = setTimeout(() => t.classList.add('hidden'), 2800);
+      }
+
+      function renderCatFilters() {
+        const bar = document.getElementById('catFilterBar');
+        const cats = ['All', 'AI', 'Productivity', 'Entertainment'];
+        bar.innerHTML = '';
+        cats.forEach(c => {
+          const count = c === 'All' ? APPS.length : APPS.filter(a => a.cat === c).length;
+          const active = activeCat === c;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3 py-1 rounded-full text-[11px] font-bold border transition ${
+            active ? 'bg-white text-black border-white' : 'bg-slate-900/70 text-slate-300 border-white/15 hover:bg-white/10'
+          }`;
+          btn.textContent = `${c} (${count})`;
+          btn.onclick = () => { activeCat = c; renderCatFilters(); renderNav(); };
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderNav() {
+        const strip = document.getElementById('appNavStrip');
+        strip.innerHTML = '';
+        const list = activeCat === 'All' ? APPS : APPS.filter(a => a.cat === activeCat);
+        list.forEach(a => {
+          const active = a.id === activeAppId && !creatorOpen;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `shrink-0 px-3 py-2 rounded-xl border text-left transition flex items-center gap-2 ${
+            active ? 'bg-white/15 border-white/50 text-white shadow-lg' : 'bg-slate-900/70 border-white/10 text-slate-300 hover:bg-white/10'
+          }`;
+          btn.innerHTML = `
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/50" style="color:${active ? 'var(--app-accent)' : '#94a3b8'}">${a.num}</span>
+            <div>
+              <div class="text-xs font-black tracking-wide">${a.name}</div>
+              <div class="text-[10px] text-slate-400">vs ${a.mirror}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            creatorOpen = false;
+            document.getElementById('creatorViewPanel').classList.add('hidden');
+            document.getElementById('activeAppStage').classList.remove('hidden');
+            selectApp(a.id);
+          });
+          strip.appendChild(btn);
+        });
+      }
+
+      function renderCreatorView() {
+        const grid = document.getElementById('creatorGrid');
+        grid.innerHTML = '';
+        APPS.forEach(a => {
+          const card = document.createElement('article');
+          card.className = 'dj-iconic-window flex flex-col justify-between gap-2.5';
+          card.setAttribute('data-app-theme', a.id);
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-2">
+                <span class="text-xs font-black text-white">${a.num} · ${a.name}</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">${a.cat}</span>
+              </div>
+              <p class="text-[11px] font-semibold mb-2" style="color:var(--app-accent)">${a.ui} <span class="text-slate-400">• ${a.mirror}</span></p>
+              <div class="space-y-1.5 text-[11px]">
+                <div class="p-2 rounded-lg bg-black/50 border-l-2 border-amber-400 text-slate-300"><strong class="text-amber-300">Before:</strong> ${a.before}</div>
+                <div class="p-2 rounded-lg bg-black/50 border-l-2 border-emerald-400 text-slate-300"><strong class="text-emerald-300">After:</strong> ${a.after}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <span class="text-[11px] font-mono text-slate-300">$${a.tier.price.toFixed(2)}</span>
+              <button type="button" class="launch-btn px-3 py-1.5 rounded-lg text-xs font-bold text-black" style="background:var(--app-accent)">Launch &rarr;</button>
+            </div>
+          `;
+          card.querySelector('.launch-btn').addEventListener('click', () => {
+            creatorOpen = false;
+            document.getElementById('creatorViewPanel').classList.add('hidden');
+            document.getElementById('activeAppStage').classList.remove('hidden');
+            selectApp(a.id);
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function openGpay(app) {
+        document.getElementById('gpayTitle').textContent = `Unlock ${app.name}`;
+        document.getElementById('gpayTierName').textContent = app.tier.name;
+        document.getElementById('gpayTierPrice').textContent = `$${app.tier.price.toFixed(2)}`;
+        document.getElementById('gpayTierDesc').textContent = app.tier.desc;
+        document.getElementById('gpayBumpName').textContent = `+ ${app.bump.name}`;
+        document.getElementById('gpayBumpPrice').textContent = `+$${app.bump.price.toFixed(2)}`;
+        document.getElementById('gpayBumpDesc').textContent = app.bump.desc;
+        const chk = document.getElementById('gpayBumpCheck');
+        chk.checked = false;
+        const updateTotal = () => {
+          const tot = app.tier.price + (chk.checked ? app.bump.price : 0);
+          document.getElementById('gpayTotal').textContent = `$${tot.toFixed(2)}`;
+        };
+        chk.onchange = updateTotal;
+        updateTotal();
+        document.getElementById('btnConfirmGpay').onclick = () => {
+          unlockedApps[app.id] = true;
+          store.set('dj_unlocked', JSON.stringify(unlockedApps));
+          document.getElementById('gpayModal').classList.add('hidden');
+          playSynth(880, 0.2, 'sine');
+          showToast(`${app.name} Pro unlocked via Google Pay (Test Mode)!`);
+          renderStage();
+        };
+        document.getElementById('gpayModal').classList.remove('hidden');
+      }
+
+      function selectApp(id) {
+        activeAppId = id;
+        const app = APPS.find(a => a.id === id);
+        document.body.setAttribute('data-app-theme', id);
+        document.getElementById('headerAppBadge').textContent = `${app.name} · ${app.ui.toUpperCase()}`;
+        renderNav();
+        renderStage();
+      }
+
+      function renderStage() {
+        const app = APPS.find(a => a.id === activeAppId);
+        const stage = document.getElementById('activeAppStage');
+        const isPro = !!unlockedApps[app.id];
+
+        const headerHtml = `
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-black/50" style="color:var(--app-accent)">${app.num} • ${app.cat} • Mirrors ${app.mirror}</span>
+                <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">${app.name}</h1>
+                ${isPro ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">PRO UNLOCKED</span>' : ''}
+              </div>
+              <p class="text-xs text-slate-300 mt-1"><strong style="color:var(--app-accent)">${app.ui}:</strong> ${app.hook}</p>
+            </div>
+            <button id="stageUpgradeBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-black text-black shadow-lg transition hover:brightness-110" style="background:var(--app-accent)">
+              ${isPro ? 'Pro Active ✓' : `Unlock $${app.tier.price.toFixed(2)}`}
+            </button>
+          </div>
+        `;
+
+        let bodyHtml = '';
+        if (app.id === 'cognivolt') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 p-4 rounded-2xl bg-black/45 border border-cyan-500/25 flex flex-col items-center justify-between gap-3">
+                <svg viewBox="0 0 240 240" class="w-48 h-48">
+                  <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(0,245,255,0.22)" stroke-dasharray="8 6" />
+                  <circle cx="120" cy="120" r="68" fill="none" stroke="rgba(168,85,247,0.3)" stroke-dasharray="4 5" />
+                  <line x1="120" y1="120" x2="120" y2="34" stroke="#00f5ff" stroke-width="2" />
+                  <line x1="120" y1="120" x2="194" y2="165" stroke="#a855f7" stroke-width="2" />
+                  <line x1="120" y1="120" x2="46" y2="165" stroke="#f59e0b" stroke-width="2" />
+                  <circle cx="120" cy="120" r="24" fill="#07111e" stroke="#00f5ff" stroke-width="2.5" />
+                  <text x="120" y="124" text-anchor="middle" fill="#00f5ff" font-size="9" font-weight="800">CORE</text>
+                  <circle cx="120" cy="34" r="18" fill="#081424" stroke="#00f5ff" /><text x="120" y="37" text-anchor="middle" fill="#fff" font-size="7">ARCH</text>
+                  <circle cx="194" cy="165" r="18" fill="#130b24" stroke="#a855f7" /><text x="194" y="168" text-anchor="middle" fill="#fff" font-size="7">RED</text>
+                  <circle cx="46" cy="165" r="18" fill="#1c1408" stroke="#f59e0b" /><text x="46" y="168" text-anchor="middle" fill="#fff" font-size="7">GROW</text>
+                </svg>
+                <form id="cvForm" class="w-full flex gap-2">
+                  <input id="cvInput" type="text" required placeholder="Mission for 3-Agent Swarm..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-cyan-500/30 text-xs text-white" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-400 text-black font-black text-xs">Swarm</button>
+                </form>
+                <button id="cvExportBtn" type="button" class="w-full py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-cyan-300">Download Encrypted Graph JSON</button>
+              </div>
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-xl bg-black/45 border-t-2 border-cyan-400"><h4 class="text-xs font-black text-cyan-300 mb-2">ARCHITECT</h4><p id="cvArch" class="text-xs text-slate-300">Ready to map systems, stack, and zero-stub state.</p></div>
+                <div class="p-3.5 rounded-xl bg-black/45 border-t-2 border-purple-400"><h4 class="text-xs font-black text-purple-300 mb-2">CONTRARIAN</h4><p id="cvRed" class="text-xs text-slate-300">Ready to red-team churn risks and weak assumptions.</p></div>
+                <div class="p-3.5 rounded-xl bg-black/45 border-t-2 border-amber-400"><h4 class="text-xs font-black text-amber-300 mb-2">HUSTLER</h4><p id="cvGrow" class="text-xs text-slate-300">Ready to deploy 3-second viral hooks &amp; Google Pay.</p></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'voltreel') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="prism-card p-5 rounded-2xl bg-gradient-to-br from-fuchsia-950/70 to-slate-950 border border-fuchsia-500/40 space-y-4">
+                <div class="flex justify-between items-center text-xs font-mono">
+                  <span class="text-fuchsia-300">@dj_kinetic • PRISM #01</span>
+                  <span class="px-2 py-0.5 rounded bg-lime-400/20 text-lime-300">85% Creator Split</span>
+                </div>
+                <div id="vrStage" class="h-48 rounded-xl bg-black/60 border border-white/10 flex flex-col items-center justify-center text-center p-4">
+                  <div class="text-lg font-black text-white">WATCH MODE</div>
+                  <p class="text-xs text-slate-300 mt-1">Kinetic Beat-Synced Visuals • Tap Prism Face to Flip</p>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-face="watch" class="vr-face py-2 rounded-lg bg-fuchsia-500 text-white text-xs font-bold">Watch</button>
+                  <button type="button" data-face="remix" class="vr-face py-2 rounded-lg bg-white/10 text-slate-200 text-xs font-bold">Stem Remix</button>
+                  <button type="button" data-face="shop" class="vr-face py-2 rounded-lg bg-white/10 text-slate-200 text-xs font-bold">85% Shop</button>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                <h3 class="text-sm font-black text-white">1-Tap Web Audio Stem Triggers</h3>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="window.__playStem(110)" class="py-3 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 text-xs font-bold text-fuchsia-200">Bass Stem</button>
+                  <button type="button" onclick="window.__playStem(440)" class="py-3 rounded-xl bg-lime-500/20 border border-lime-400/40 text-xs font-bold text-lime-200">Lead Synth</button>
+                  <button type="button" onclick="window.__playStem(880)" class="py-3 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-200">Vocal Chop</button>
+                </div>
+                <p class="text-xs text-slate-400">Every remix automatically attributes stem royalties via Google Wallet.</p>
+              </div>
+            </div>`;
+        } else if (app.id === 'cathodix') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="relative h-56 rounded-2xl bg-black border border-amber-400/40 overflow-hidden flex items-center justify-center">
+                  <div id="cxCrtLayer" class="crt-scanlines absolute inset-0"></div>
+                  <div class="text-center z-10 px-4">
+                    <div id="cxChapterLabel" class="text-sm font-black text-amber-300">01 · ZERO-G IGNITION</div>
+                    <div id="cxTimeLabel" class="text-xs font-mono text-emerald-300 mt-1">00:14 / 02:00 • Sponsor-Skip Armed</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="cxSkipBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-300">⚡ Test AI Sponsor-Skip (+14s)</button>
+                  <button id="cxCrtBtn" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-300">Toggle CRT Scanlines</button>
+                  <input id="cxScrub" type="range" min="0" max="120" value="14" class="flex-1 accent-amber-400" />
+                </div>
+              </div>
+              <div class="lg:col-span-4 p-3.5 rounded-2xl bg-black/50 border border-white/10 flex flex-col justify-between gap-2">
+                <div class="text-xs font-bold text-amber-300">Live Synced Watch-Party (#ZERO-G)</div>
+                <div id="cxChat" class="space-y-1.5 text-xs text-slate-300 max-h-36 overflow-y-auto">
+                  <div><strong class="text-emerald-300">voxel_kai:</strong> Sponsor-Skip jumped cleanly!</div>
+                  <div><strong class="text-amber-300">dj_425:</strong> CRT phosphor mode looks insane.</div>
+                </div>
+                <form id="cxChatForm" class="flex gap-1.5">
+                  <input id="cxChatInput" type="text" required placeholder="React in party..." class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs text-white" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-amber-400 text-black font-bold text-xs">Send</button>
+                </form>
+              </div>
+            </div>`;
+        } else if (app.id === 'chromavault') {
+          bodyHtml = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-2">
+                  <button id="cvModeChron" type="button" class="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-bold">Chronological-First</button>
+                  <button id="cvModeHeat" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-slate-200 text-xs font-bold">Engagement Heat</button>
+                </div>
+                <span class="text-xs font-mono text-purple-300">15% LUT Marketplace Cut</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/20 space-y-3">
+                  <div class="flex justify-between text-xs font-bold"><span>Interactive Before/After Edit Peel</span><span id="cvPeelVal" class="font-mono text-purple-300">50%</span></div>
+                  <div class="relative h-40 rounded-xl overflow-hidden bg-gradient-to-r from-slate-800 to-purple-700 flex items-center justify-center">
+                    <div id="cvPeelOverlay" class="absolute inset-y-0 left-0 bg-slate-900/85 border-r-2 border-white flex items-center justify-center text-xs font-mono text-slate-300" style="width:50%">RAW</div>
+                    <span class="text-xs font-black text-white z-10 pointer-events-none">IRIDESCENT LUT APPLIED</span>
+                  </div>
+                  <input id="cvPeelSlider" type="range" min="10" max="90" value="50" class="w-full accent-purple-400" />
+                </div>
+                <div id="cvFeedGrid" class="grid grid-cols-2 gap-2.5"></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'vaultpulse') {
+          bodyHtml = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-black/50 border border-white/10">
+                <button id="vpMeshBtn" type="button" class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-xs font-bold text-emerald-300">Mode: Online E2EE</button>
+                <div class="flex items-center gap-2 flex-1 max-w-xs">
+                  <span class="text-[11px] font-bold text-red-400 shrink-0">Slide-to-Burn &raquo;</span>
+                  <input id="vpBurnSlider" type="range" min="0" max="100" value="0" class="w-full accent-red-500" />
+                </div>
+              </div>
+              <div id="vpStream" class="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-2 min-h-[180px]">
+                <div class="p-2.5 rounded-2xl bg-slate-900/90 border border-cyan-500/25 text-xs max-w-md"><strong>Kaelen:</strong> Mesh-Relay keys rotated. Slide burn switch to purge.</div>
+                <div class="p-2.5 rounded-2xl bg-emerald-950/60 border border-emerald-400/35 text-xs max-w-md ml-auto"><strong>You:</strong> Split-Bill Escrow ($120 / 3 peers = $40.00 + 1% fee) locked.</div>
+              </div>
+              <form id="vpForm" class="flex gap-2">
+                <input id="vpInput" type="text" required placeholder="Seal encrypted capsule..." class="flex-1 px-3 py-2 rounded-full bg-slate-950 border border-white/15 text-xs text-white" />
+                <button type="submit" class="px-4 py-2 rounded-full bg-emerald-400 text-black font-bold text-xs">Send</button>
+              </form>
+            </div>`;
+        } else if (app.id === 'sonovolt') {
+          bodyHtml = `
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-black/50 border border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-mono text-amber-300">TURNTABLE-SYNTH HORIZON • 124 BPM</div>
+                  <div class="text-base font-black text-white">Midnight Overdrive (Live Stem Deck)</div>
+                </div>
+                <button id="svPlayBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 text-black font-black text-xs">▶ Play Synth Groove</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${['Vocals', 'Bass', 'Drums', 'Synth'].map((s, i) => `
+                  <div class="p-3 rounded-xl bg-black/45 border border-purple-500/30 space-y-2 text-center">
+                    <div class="text-xs font-bold text-amber-300">${s} Stem</div>
+                    <input type="range" min="0" max="100" value="85" data-stem="${i}" class="sv-stem w-full accent-amber-400" />
+                    <div class="text-[10px] font-mono text-slate-400">Real-Time AI Isolate</div>
+                  </div>`).join('')}
+              </div>
+            </div>`;
+        } else if (app.id === 'mirageblink') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="relative h-64 rounded-2xl bg-slate-950 border border-teal-400/45 flex flex-col items-center justify-center p-4 overflow-hidden">
+                <div id="mbHudText" class="text-lg font-black text-teal-300">AR VISOR: BLINK LOCKED</div>
+                <p class="text-xs text-slate-400 mt-1">Tactical Gesture HUD • 60 FPS</p>
+                <div class="flex flex-wrap gap-2 mt-4">
+                  ${['BLINK', 'SMIRK', 'PEACE', 'OVERDRIVE'].map(g => `<button type="button" class="mb-lens px-3 py-1.5 rounded-lg bg-teal-500/20 border border-teal-400/40 text-xs font-bold text-teal-200" data-g="${g}">${g}</button>`).join('')}
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                <h4 class="text-xs font-bold uppercase text-lime-300">Persistent Geo-AR Drops (32.75° N, 97.33° W)</h4>
+                <div id="mbDrops" class="space-y-1.5 text-xs text-slate-300">
+                  <div class="p-2 rounded-lg bg-slate-900 border border-teal-500/30">📍 Neon Rooftop Meet @ 9PM (140m)</div>
+                  <div class="p-2 rounded-lg bg-slate-900 border border-lime-500/30">📍 D*JENNerate Secret Holo-Cache (310m)</div>
+                </div>
+                <form id="mbDropForm" class="flex gap-2">
+                  <input id="mbDropInput" type="text" required placeholder="Pin 3D AR note at GPS..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-950 border border-white/15 text-xs text-white" />
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-lime-400 text-black font-bold text-xs">Pin</button>
+                </form>
+              </div>
+            </div>`;
+        } else if (app.id === 'magnetiq') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-black/45 border border-rose-300/35 space-y-2.5">
+                <div class="text-xs font-bold text-rose-200 uppercase">Gravity-Well Radar (Tap to Pull to Core)</div>
+                <button type="button" class="mq-pull w-full p-3 rounded-xl bg-indigo-950/60 border border-rose-300/30 text-left hover:border-rose-300">
+                  <div class="flex justify-between text-xs font-bold text-white"><span>Aria, 27 • Synth Designer</span><span class="text-emerald-300">D.E.A.D@$$ Verified ✓</span></div>
+                  <div class="text-[11px] text-rose-200 mt-0.5">96% Vibe Resonance • Orbiting 0.4km</div>
+                </button>
+                <button type="button" class="mq-pull w-full p-3 rounded-xl bg-indigo-950/60 border border-rose-300/30 text-left hover:border-rose-300">
+                  <div class="flex justify-between text-xs font-bold text-white"><span>Marcus, 31 • E-Bike Builder</span><span class="text-emerald-300">D.E.A.D@$$ Verified ✓</span></div>
+                  <div class="text-[11px] text-rose-200 mt-0.5">91% Vibe Resonance • Orbiting 1.2km</div>
+                </button>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                <div class="text-xs font-bold text-indigo-300">5-Minute AI Banter Stress-Test</div>
+                <p id="mqBanterBox" class="text-xs text-slate-300 p-3 rounded-xl bg-slate-950 border border-white/10">Pull an orbiting profile into your Gravity Core to simulate chemistry before matching.</p>
+                <button id="mqSimBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-300 text-black font-bold text-xs">Run Banter Simulation</button>
+              </div>
+            </div>`;
+        } else if (app.id === 'glottpulse') {
+          bodyHtml = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-xs font-bold text-yellow-300">🔥 Street-Slang &amp; Dialect Mode: ON</span>
+                <span class="text-xs font-mono text-yellow-300">7-Day Streak-Stake Pool: $1,420</span>
+              </div>
+              <div class="p-5 rounded-2xl bg-black/50 border border-purple-500/40 text-center space-y-3">
+                <div class="text-xs uppercase tracking-widest text-slate-400">Decode Mexico City Street Slang</div>
+                <div class="text-2xl font-black text-white">¿Qué onda, güey?</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-w-lg mx-auto">
+                  <button type="button" class="gp-ans py-2.5 px-3 rounded-xl bg-white/10 hover:bg-yellow-400 hover:text-black text-xs font-bold transition" data-ok="1">What’s up, dude?</button>
+                  <button type="button" class="gp-ans py-2.5 px-3 rounded-xl bg-white/10 hover:bg-red-500/40 text-xs font-bold transition" data-ok="0">Where is the train?</button>
+                </div>
+                <p id="gpFeedback" class="text-xs text-yellow-300 font-semibold"></p>
+              </div>
+            </div>`;
+        } else if (app.id === 'splicekinetix') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div class="p-4 rounded-2xl bg-black/50 border border-orange-500/40 space-y-3">
+                <div class="flex justify-between text-xs font-mono"><span class="text-orange-400">BEAT-BLADE WHEEL</span><span class="text-emerald-300">4K Zero-Watermark ✓</span></div>
+                <input id="skWheel" type="range" min="0" max="100" value="32" class="w-full accent-orange-500" />
+                <div class="flex justify-between text-xs text-slate-300"><span>Transient Snap: <strong id="skBeat">Beat #4 (00:03.2)</strong></span><button id="skCutBtn" type="button" class="px-3 py-1 rounded-lg bg-orange-500 text-black font-black text-xs">Snap Cut</button></div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2">
+                <div class="text-xs font-bold text-orange-300 uppercase">D*JENNerate Viral Hook Analyzer</div>
+                <div class="text-2xl font-black text-white">Hook Score: <span id="skScore" class="text-emerald-400">94 / 100</span></div>
+                <p class="text-xs text-slate-400">3-second visual pattern-interrupt detected at 00:01.4. Ready for Reels/Shorts/TikTok export.</p>
+              </div>
+            </div>`;
+        } else if (app.id === 'artifexium') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-black/50 border border-orange-400/35 space-y-3">
+                <div class="text-xs font-bold text-orange-300">Split-Cortex Loom (Live Editor)</div>
+                <textarea id="axInput" rows="5" class="w-full p-3 rounded-xl bg-slate-950 border border-white/15 text-xs font-mono text-white"><h2>D*JENNerate Revenue Card</h2><p>Zero monthly lock-in. Instant Google Pay.</p></textarea>
+                <button id="axExportBtn" type="button" class="px-3.5 py-2 rounded-xl bg-orange-400 text-black font-bold text-xs">Export Artifact HTML</button>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/50 border border-sky-400/35 space-y-2">
+                <div class="text-xs font-mono text-sky-300">LIVE PREVIEW PANE</div>
+                <div id="axPreview" class="p-4 rounded-xl bg-slate-900 border border-white/10 text-sm text-white"><h2>D*JENNerate Revenue Card</h2><p>Zero monthly lock-in. Instant Google Pay.</p></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'veridex') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-black/50 border border-teal-400/35 space-y-3">
+                <form id="vxForm" class="flex gap-2">
+                  <input id="vxInput" type="text" required placeholder="Query with Adversarial Fact-Check..." class="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-teal-400/30 text-xs text-white" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-400 text-black font-bold text-xs">Verify</button>
+                </form>
+                <div id="vxResult" class="p-3 rounded-xl bg-slate-950 border border-white/10 text-xs text-slate-300">Tap a constellation node or run a query to compare primary vs. dissenting sources.</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/50 border border-blue-400/35 space-y-2">
+                <div class="text-xs font-bold text-teal-300">Citation Constellation Nodes</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="vx-node px-3 py-2 rounded-xl bg-teal-500/20 border border-teal-400/40 text-xs font-bold text-teal-200" data-msg="Primary Source [98% Confidence]: Verified 2026 App Store revenue telemetry.">Primary [98%]</button>
+                  <button type="button" class="vx-node px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-xs font-bold text-amber-200" data-msg="Dissenting Counter-Claim: Android webshop purchases excluded from store estimates.">Dissenting [Counter]</button>
+                </div>
+              </div>
+            </div>`;
+        } else if (app.id === 'kinetinote') {
+          bodyHtml = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-yellow-300">Tactile Spatial Corkboard • Local Encrypted Markdown</span>
+                <button id="knAddBtn" type="button" class="px-3 py-1.5 rounded-xl bg-yellow-400 text-black font-bold text-xs">+ Pin New Card</button>
+              </div>
+              <div id="knBoard" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-xl bg-zinc-900 border border-yellow-400/35 text-xs"><strong class="text-yellow-300">Sprint 01</strong><p class="text-slate-300 mt-1">Ship 20X Trial Center &amp; lock 425dx/Dx.</p></div>
+                <div class="p-3 rounded-xl bg-zinc-900 border border-white/15 text-xs"><strong class="text-white">GPay Funnel</strong><p class="text-slate-300 mt-1">One-time passes + \$4.99 order bumps.</p></div>
+                <div class="p-3 rounded-xl bg-zinc-900 border border-white/15 text-xs"><strong class="text-white">Viral Hooks</strong><p class="text-slate-300 mt-1">3-sec split-screen demos across Shorts/Reels.</p></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'prismatix') {
+          bodyHtml = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div id="pxCanvasBox" class="h-52 rounded-2xl border border-pink-400/40 flex flex-col items-center justify-center p-4 text-center" style="background:linear-gradient(135deg,#f472b6,#22d3ee)">
+                <div class="text-xl font-black text-white drop-shadow">D*JENNerate LAUNCH</div>
+                <div id="pxAspectLabel" class="text-xs font-mono text-white/90 mt-1">16:9 Wide Banner • Commercial SVG Ready</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-3">
+                <div class="text-xs font-bold text-pink-300">1-Click Aspect Morph &amp; Palette Alchemy</div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="px-aspect px-3 py-1.5 rounded-lg bg-pink-500/20 border border-pink-400/40 text-xs font-bold text-pink-200" data-a="9:16 Reels / TikTok">9:16 Vertical</button>
+                  <button type="button" class="px-aspect px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-xs font-bold text-cyan-200" data-a="1:1 Square Post">1:1 Square</button>
+                  <button type="button" id="pxPaletteBtn" class="px-3 py-1.5 rounded-lg bg-white text-black text-xs font-bold">Spin Gradient</button>
+                </div>
+              </div>
+            </div>`;
+        } else if (app.id === 'voxforge') {
+          bodyHtml = `
+            <div class="p-5 rounded-2xl bg-black/50 border border-blue-400/35 space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <span class="text-xs font-bold text-blue-300">Harmonic Pitch-Ribbon Console (Zero Credit Burn)</span>
+                <button id="vfSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-400 text-black font-black text-xs">▶ Synthesize Voice Tone</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="text-xs text-slate-300">Pitch Frequency (<span id="vfPitchVal">320</span> Hz)</label><input id="vfPitch" type="range" min="120" max="880" value="320" class="w-full accent-blue-400" /></div>
+                <div><label class="text-xs text-slate-300">Cadence Resonance (<span id="vfDurVal">0.25</span>s)</label><input id="vfDur" type="range" min="10" max="60" value="25" class="w-full accent-emerald-400" /></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'shardvault') {
+          bodyHtml = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <span class="text-xs font-bold text-sky-300">Zero-Knowledge Crystal Matrix • Client-Side AES Sharding</span>
+                <button id="shSplitBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-400 text-black font-bold text-xs">Shard &amp; Verify File</button>
+              </div>
+              <div id="shMatrix" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${['Shard A (AES)', 'Shard B (AES)', 'Shard C (AES)', 'Parity Proof'].map(s => `<div class="p-4 rounded-xl bg-sky-950/40 border border-sky-400/35 text-center text-xs font-mono text-sky-200">${s}<div class="text-[10px] text-emerald-300 mt-1">READY</div></div>`).join('')}
+              </div>
+            </div>`;
+        } else if (app.id === 'nocturneflux') {
+          bodyHtml = `
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-rose-400">Mood-Dial Recommender (Zero Endless Scroll)</span>
+                <div class="flex gap-2">
+                  <button type="button" class="nf-mood px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-bold" data-m="Cyber Noir">Cyber Noir</button>
+                  <button type="button" class="nf-mood px-3 py-1 rounded-lg bg-white/10 text-slate-200 text-xs font-bold" data-m="High-Octane">High-Octane</button>
+                </div>
+              </div>
+              <div id="nfDeck" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-rose-950/70 to-black border border-rose-400/35 text-xs"><strong class="text-white text-sm">NEON PROTOCOL</strong><p class="text-rose-200 mt-1">99% Mood Match • Cross-Platform Sync</p></div>
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-950/50 to-black border border-amber-400/35 text-xs"><strong class="text-white text-sm">ZERO GRAVITY</strong><p class="text-amber-200 mt-1">95% Mood Match • 4K HDR</p></div>
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-black border border-white/15 text-xs"><strong class="text-white text-sm">NIGHT SHIFT 2099</strong><p class="text-slate-300 mt-1">92% Mood Match • Indie Premiere</p></div>
+              </div>
+            </div>`;
+        } else if (app.id === 'mythosbox') {
+          bodyHtml = `
+            <div class="p-5 rounded-2xl bg-black/50 border border-sky-400/40 space-y-3">
+              <div class="flex justify-between items-center"><span class="text-xs font-bold text-sky-300">Storybook Vault Portal • Live Family Trivia Sync</span><span id="mbScore" class="text-xs font-mono text-yellow-300">Trivia Score: 0</span></div>
+              <p class="text-sm font-bold text-white">Live Lore Check: Which D*JENNerate machine component powers the right side of Concept 01?</p>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="my-ans px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-bold text-sky-200" data-ok="1">Buzzing Tesla Coil &amp; Spark Chamber</button>
+                <button type="button" class="my-ans px-3.5 py-2 rounded-xl bg-white/10 text-xs font-bold text-slate-300" data-ok="0">Wooden Waterwheel</button>
+              </div>
+            </div>`;
+        } else if (app.id === 'kaijuvision') {
+          bodyHtml = `
+            <div class="p-5 rounded-2xl bg-black/50 border border-orange-500/45 space-y-3">
+              <div class="flex justify-between items-center text-xs"><span class="font-bold text-orange-400">Manga-Panel Kinetic Deck • Sakuga Frame #142</span><span class="font-mono text-pink-300">Tap Idiom to Decode</span></div>
+              <div class="p-4 rounded-xl bg-slate-950 border border-orange-400/30 text-center space-y-2">
+                <div class="text-xl font-black text-white">「マジでヤバい！」</div>
+                <button id="kjDecodeBtn" type="button" class="px-4 py-1.5 rounded-lg bg-orange-500 text-black font-bold text-xs">Decode Street Slang</button>
+                <p id="kjOut" class="text-xs text-pink-300 font-semibold"></p>
+              </div>
+            </div>`;
+        } else if (app.id === 'nexusarcade') {
+          bodyHtml = `
+            <div class="p-5 rounded-2xl bg-black/50 border border-emerald-400/45 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono text-emerald-300">HOLOGRAPHIC DICE &amp; WORLD FORGE • 85% CREATOR SHARE</div>
+                <div class="text-2xl font-black text-white mt-1">Roll Result: <span id="naRoll" class="text-yellow-300">12</span></div>
+              </div>
+              <button id="naRollBtn" type="button" class="px-5 py-3 rounded-xl bg-emerald-400 text-black font-black text-sm">🎲 Roll Cyber-Dice</button>
+            </div>`;
+        }
+
+        stage.innerHTML = headerHtml + bodyHtml;
+        document.getElementById('stageUpgradeBtn').addEventListener('click', () => openGpay(app));
+        wireAppEvents(app.id);
+      }
+
+      window.__playStem = (freq) => { playSynth(freq, 0.18, 'sawtooth'); showToast(`Stem isolated @ ${freq}Hz`); };
+
+      function wireAppEvents(id) {
+        if (id === 'cognivolt') {
+          document.getElementById('cvForm').onsubmit = (e) => {
+            e.preventDefault();
+            const q = document.getElementById('cvInput').value.trim();
+            if (!q) return;
+            playSynth(640, 0.14);
+            document.getElementById('cvArch').textContent = `System Spec for "${q}": Single-file state machine, local fallback, <15s TTFV.`;
+            document.getElementById('cvRed').textContent = `Red-Team: Avoid signup walls before first win; verify 375px mobile layout.`;
+            document.getElementById('cvGrow').textContent = `Growth Lever: 3s split-screen swarm hook -> $19.99 Volt Pass + $4.99 bump.`;
+          };
+          document.getElementById('cvExportBtn').onclick = () => {
+            const blob = new Blob([JSON.stringify({ app: 'COGNIVOLT', owner: 'D*JENNerate Apps.Co', exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'cognivolt-graph.json'; a.click();
+            showToast('Encrypted Knowledge-Graph JSON downloaded');
+          };
+        } else if (id === 'voltreel') {
+          document.querySelectorAll('.vr-face').forEach(b => b.onclick = () => {
+            const f = b.dataset.face;
+            const st = document.getElementById('vrStage');
+            if (f === 'watch') st.innerHTML = '<div class="text-lg font-black text-white">WATCH MODE</div><p class="text-xs text-slate-300 mt-1">Kinetic Beat-Synced Visuals</p>';
+            if (f === 'remix') st.innerHTML = '<div class="text-lg font-black text-lime-300">STEM REMIX MODE</div><p class="text-xs text-slate-300 mt-1">Tap stem buttons to layer live audio</p>';
+            if (f === 'shop') st.innerHTML = '<div class="text-lg font-black text-fuchsia-300">85% CREATOR SHOP</div><p class="text-xs text-slate-300 mt-1">Creator keeps 85% via Google Wallet</p>';
+            playSynth(520, 0.1);
+          });
+        } else if (id === 'cathodix') {
+          document.getElementById('cxSkipBtn').onclick = () => {
+            const sc = document.getElementById('cxScrub');
+            sc.value = Math.min(120, Number(sc.value) + 14);
+            document.getElementById('cxTimeLabel').textContent = `00:${String(sc.value).padStart(2,'0')} / 02:00 • AI Skipped Sponsor!`;
+            playSynth(740, 0.1);
+          };
+          document.getElementById('cxCrtBtn').onclick = () => document.getElementById('cxCrtLayer').classList.toggle('hidden');
+          document.getElementById('cxChatForm').onsubmit = (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('cxChatInput');
+            const d = document.createElement('div');
+            d.innerHTML = `<strong class="text-cyan-300">you:</strong> ${inp.value}`;
+            document.getElementById('cxChat').appendChild(d);
+            inp.value = '';
+          };
+        } else if (id === 'chromavault') {
+          const sl = document.getElementById('cvPeelSlider');
+          sl.oninput = () => {
+            document.getElementById('cvPeelOverlay').style.width = sl.value + '%';
+            document.getElementById('cvPeelVal').textContent = sl.value + '%';
+          };
+          const renderTiles = (mode) => {
+            const items = mode === 'heat' ? ['🔥 #1 Neon Alley (9.8k)', '🔥 #2 Chrome Rain (7.2k)', '⚡ #3 Cyber Dusk (5.1k)', '✨ #4 Glass Grid (3.9k)'] : ['🕒 2m ago: Glass Grid', '🕒 14m ago: Cyber Dusk', '🕒 1h ago: Chrome Rain', '🕒 3h ago: Neon Alley'];
+            document.getElementById('cvFeedGrid').innerHTML = items.map(t => `<div class="p-3 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-white">${t}</div>`).join('');
+          };
+          renderTiles('chron');
+          document.getElementById('cvModeChron').onclick = () => renderTiles('chron');
+          document.getElementById('cvModeHeat').onclick = () => renderTiles('heat');
+        } else if (id === 'vaultpulse') {
+          let mesh = false;
+          document.getElementById('vpMeshBtn').onclick = (e) => {
+            mesh = !mesh;
+            e.target.textContent = mesh ? 'Mode: Offline BLE Mesh' : 'Mode: Online E2EE';
+            showToast(mesh ? 'Switched to Offline Bluetooth/Wi-Fi Mesh' : 'Switched to Online E2EE');
+          };
+          document.getElementById('vpBurnSlider').oninput = (e) => {
+            if (Number(e.target.value) >= 95) {
+              document.getElementById('vpStream').innerHTML = '<div class="text-xs text-red-400 font-bold text-center py-8">Thread Vaporized by Dead-Man Switch (0x0)</div>';
+              playSynth(180, 0.2, 'sawtooth');
+            }
+          };
+          document.getElementById('vpForm').onsubmit = (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('vpInput');
+            const d = document.createElement('div');
+            d.className = 'p-2.5 rounded-2xl bg-emerald-950/60 border border-emerald-400/35 text-xs max-w-md ml-auto';
+            d.innerHTML = `<strong>You:</strong> ${inp.value}`;
+            document.getElementById('vpStream').appendChild(d);
+            inp.value = '';
+          };
+        } else if (id === 'sonovolt') {
+          document.getElementById('svPlayBtn').onclick = () => { playSynth(220, 0.25, 'sawtooth'); setTimeout(() => playSynth(330, 0.25, 'triangle'), 160); showToast('Turntable-Synth Groove Active'); };
+          document.querySelectorAll('.sv-stem').forEach(s => s.onchange = () => playSynth(440 + Number(s.dataset.stem) * 110, 0.08));
+        } else if (id === 'mirageblink') {
+          document.querySelectorAll('.mb-lens').forEach(b => b.onclick = () => {
+            document.getElementById('mbHudText').textContent = `AR VISOR: ${b.dataset.g} LOCKED`;
+            playSynth(680, 0.1);
+          });
+          document.getElementById('mbDropForm').onsubmit = (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('mbDropInput');
+            const d = document.createElement('div');
+            d.className = 'p-2 rounded-lg bg-slate-900 border border-teal-500/30';
+            d.textContent = `📍 ${inp.value} (0m — Just Pinned)`;
+            document.getElementById('mbDrops').prepend(d);
+            inp.value = '';
+          };
+        } else if (id === 'magnetiq') {
+          document.querySelectorAll('.mq-pull').forEach(b => b.onclick = () => {
+            document.getElementById('mqBanterBox').textContent = 'Profile pulled into Gravity Core! D.E.A.D@$$ identity verified. Ready for 5-Min AI Banter Test.';
+            playSynth(560, 0.12);
+          });
+          document.getElementById('mqSimBtn').onclick = () => {
+            document.getElementById('mqBanterBox').textContent = 'AI Banter Result: 94% Humor & Pace Match — Mutual Match Unlocked!';
+            playSynth(780, 0.16);
+          };
+        } else if (id === 'glottpulse') {
+          document.querySelectorAll('.gp-ans').forEach(b => b.onclick = () => {
+            const ok = b.dataset.ok === '1';
+            document.getElementById('gpFeedback').textContent = ok ? '⚡ +25 Neuro XP! Street-Slang Combo x2!' : 'Close! "¿Qué onda, güey?" = "What’s up, dude?"';
+            playSynth(ok ? 880 : 180, 0.15);
+          });
+        } else if (id === 'splicekinetix') {
+          document.getElementById('skWheel').oninput = (e) => {
+            const v = Number(e.target.value);
+            document.getElementById('skBeat').textContent = `Beat #${Math.floor(v/10)+1} (00:0${(v/10).toFixed(1)})`;
+          };
+          document.getElementById('skCutBtn').onclick = () => {
+            playSynth(620, 0.08);
+            document.getElementById('skScore').textContent = '98 / 100';
+            showToast('Magnetic Beat-Cut snapped to transient!');
+          };
+        } else if (id === 'artifexium') {
+          const inp = document.getElementById('axInput');
+          inp.oninput = () => { document.getElementById('axPreview').innerHTML = inp.value; };
+          document.getElementById('axExportBtn').onclick = () => {
+            const blob = new Blob([inp.value], { type: 'text/html' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'artifexium-artifact.html'; a.click();
+            showToast('Artifact HTML exported!');
+          };
+        } else if (id === 'veridex') {
+          document.querySelectorAll('.vx-node').forEach(n => n.onclick = () => {
+            document.getElementById('vxResult').textContent = n.dataset.msg;
+            playSynth(660, 0.1);
+          });
+          document.getElementById('vxForm').onsubmit = (e) => {
+            e.preventDefault();
+            const q = document.getElementById('vxInput').value.trim();
+            document.getElementById('vxResult').textContent = `Verified "${q}": 4 primary citations aligned; 1 dissenting caveat surfaced.`;
+            playSynth(720, 0.12);
+          };
+        } else if (id === 'kinetinote') {
+          let count = 3;
+          document.getElementById('knAddBtn').onclick = () => {
+            count++;
+            const d = document.createElement('div');
+            d.className = 'p-3 rounded-xl bg-zinc-900 border border-yellow-400/35 text-xs';
+            d.innerHTML = `<strong class="text-yellow-300">Note #${count}</strong><p class="text-slate-300 mt-1">Encrypted local Markdown card pinned.</p>`;
+            document.getElementById('knBoard').appendChild(d);
+            playSynth(540, 0.1);
+          };
+        } else if (id === 'prismatix') {
+          const grads = ['linear-gradient(135deg,#f472b6,#22d3ee)', 'linear-gradient(135deg,#a855f7,#f59e0b)', 'linear-gradient(135deg,#10b981,#3b82f6)'];
+          let gi = 0;
+          document.querySelectorAll('.px-aspect').forEach(b => b.onclick = () => {
+            document.getElementById('pxAspectLabel').textContent = `${b.dataset.a} • Commercial SVG Ready`;
+            playSynth(600, 0.08);
+          });
+          document.getElementById('pxPaletteBtn').onclick = () => {
+            gi = (gi + 1) % grads.length;
+            document.getElementById('pxCanvasBox').style.background = grads[gi];
+            playSynth(740, 0.1);
+          };
+        } else if (id === 'voxforge') {
+          const p = document.getElementById('vfPitch'), d = document.getElementById('vfDur');
+          p.oninput = () => document.getElementById('vfPitchVal').textContent = p.value;
+          d.oninput = () => document.getElementById('vfDurVal').textContent = (Number(d.value)/100).toFixed(2);
+          document.getElementById('vfSpeakBtn').onclick = () => {
+            playSynth(Number(p.value), Number(d.value)/100, 'sawtooth');
+            showToast(`Synthesized voice tone @ ${p.value}Hz`);
+          };
+        } else if (id === 'shardvault') {
+          document.getElementById('shSplitBtn').onclick = () => {
+            playSynth(820, 0.14);
+            showToast('File split into 3 AES-256 shards + Parity Proof!');
+          };
+        } else if (id === 'nocturneflux') {
+          document.querySelectorAll('.nf-mood').forEach(b => b.onclick = () => {
+            playSynth(480, 0.12);
+            showToast(`Mood-Dial locked to ${b.dataset.m}`);
+          });
+        } else if (id === 'mythosbox') {
+          let sc = 0;
+          document.querySelectorAll('.my-ans').forEach(b => b.onclick = () => {
+            if (b.dataset.ok === '1') { sc += 100; playSynth(880, 0.15); showToast('Correct! +100 Family Lore pts'); }
+            else { playSynth(180, 0.15); showToast('Try the Tesla Coil!'); }
+            document.getElementById('mbScore').textContent = `Trivia Score: ${sc}`;
+          });
+        } else if (id === 'kaijuvision') {
+          document.getElementById('kjDecodeBtn').onclick = () => {
+            document.getElementById('kjOut').textContent = 'Maji de yabai! = "Seriously insane / crazy good!" (Shibuya Slang)';
+            playSynth(760, 0.12);
+          };
+        } else if (id === 'nexusarcade') {
+          document.getElementById('naRollBtn').onclick = () => {
+            const r = Math.floor(Math.random() * 11) + 2;
+            document.getElementById('naRoll').textContent = r;
+            playSynth(500 + r * 30, 0.12);
+          };
+        }
+      }
+
+      document.getElementById('btnViewMode').onclick = () => {
+        creatorOpen = !creatorOpen;
+        document.getElementById('creatorViewPanel').classList.toggle('hidden', !creatorOpen);
+        document.getElementById('activeAppStage').classList.toggle('hidden', creatorOpen);
+        renderNav();
+      };
+      document.getElementById('btnCloseCreatorView').onclick = () => {
+        creatorOpen = false;
+        document.getElementById('creatorViewPanel').classList.add('hidden');
+        document.getElementById('activeAppStage').classList.remove('hidden');
+        renderNav();
+      };
+      document.getElementById('btnCloseGpay').onclick = () => document.getElementById('gpayModal').classList.add('hidden');
+      document.getElementById('btnOpenConcierge').onclick = () => document.getElementById('conciergeModal').classList.remove('hidden');
+      document.getElementById('btnCloseConcierge').onclick = () => document.getElementById('conciergeModal').classList.add('hidden');
+      document.getElementById('conciergeForm').onsubmit = (e) => {
+        e.preventDefault();
+        document.getElementById('conciergeModal').classList.add('hidden');
+        showToast('Registered with D*JENNerate 5-Agent Visitor Concierge!');
+      };
+
+      const GOV_MSG = {
+        pm: 'PM Orchestrator: All 20 mirror apps & exotic micro-UIs active in Trial Center.',
+        qa: 'Release QA Architect: 375px+ mobile layouts, error fallbacks & zero-stub checks passed.',
+        viral: 'Short-Form Viral Producer: 60x 3-second hooks & shareable scorecards armed.',
+        gpay: 'GPay Checkout Strategist: Transparent one-time passes & order bumps wired.',
+        concierge: 'Visitor Concierge: Public Trial Center open; 425dx/Dx repo locked to Owner.'
+      };
+      document.querySelectorAll('.gov-pill').forEach(p => p.onclick = () => {
+        document.querySelectorAll('.gov-pill').forEach(x => x.classList.remove('border-cyan-400/50', 'bg-cyan-500/15', 'text-white'));
+        p.classList.add('border-cyan-400/50', 'bg-cyan-500/15', 'text-white');
+        document.getElementById('govStatusText').textContent = GOV_MSG[p.dataset.agent];
+      });
+
+      renderCatFilters();
+      renderCreatorView();
+      selectApp('artifexium');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "VOXFORGE",
+  "icon": "🎙️",
+  "accent": "#60a5fa",
+  "tag": "AI app",
+  "blurb": "Harmonic Pitch-Ribbon Console. Mirrors ElevenLabs. Zero-Credit Local Synth & Voice-Design Lab.",
+  "preview": "/previews/voxforge.png",
+  "open": "Open app"
+}
