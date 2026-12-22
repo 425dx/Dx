@@ -11,6 +11,18 @@ This folder holds all four D*JENNerate APPS.Co starter apps. Each app is in its 
 
 Each app folder has its own README with details, files and data notes. Screenshots of every app are in [`../previews/`](../previews/).
 
+## Preview hub (one link for every app)
+
+From the repo root:
+
+```bash
+node tools/build-all.mjs       # build all apps for the hub
+node tools/hub/server.mjs      # hub on http://localhost:3000 (binds 0.0.0.0)
+cd tools && npm run verify     # check all app types in Chromium
+```
+
+The dashboard at `/` links every app: `/apps/im-rich-bitch-core/`, `/apps/da-og-guardian/`, `/apps/x-act-le/` and `/apps/dead-ass-extension/`. Open the same link on dev.1, dev.2, the host desktop and phones. See [`../tools/README.md`](../tools/README.md) and [`../AGENTS.md`](../AGENTS.md).
+
 ## Flutter 3.50.4 for this repo
 
 The Flutter version is pinned in `.flutter-version` (and `.fvmrc`).

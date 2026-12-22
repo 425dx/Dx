@@ -16,6 +16,10 @@ d*JENNerate-Apps-Co/
 ├── .flutter-version        pinned Flutter version: 3.50.4
 ├── .fvmrc                  same pin for FVM users
 └── .flutter-sdk/           local Flutter SDK (ignored by git)
+tools/                      preview hub, build and verify scripts
+tools/hub/server.mjs        serves every app from one port
+previews/                   screenshots of every app
+AGENTS.md                   how agents build, preview and verify each app type
 ```
 
 Every app folder has its own README with files, data and run steps. The SDK folder `.flutter-sdk/` and build output are not committed.
@@ -54,6 +58,30 @@ export PATH="$PWD/.flutter-sdk/bin:$PATH"
 flutter --version
 ```
 
+## 🖥️ Preview hub (all apps on one link)
+
+The repo has one preview address for every app. The hub serves the dashboard and all four apps from a single port (default 3000, listens on `0.0.0.0`).
+
+```bash
+./tools/setup-tools.sh            # once: Flutter 3.50.4, npm packages, Playwright Chromium, build all
+node tools/build-all.mjs          # rebuild all apps for the hub
+node tools/hub/server.mjs         # start the hub: http://localhost:3000
+cd tools && npm run verify        # check every app type in Chromium, refresh previews/
+```
+
+| Route | App |
+| --- | --- |
+| `/` | Hub dashboard: one card per app, copy link, network addresses |
+| `/apps/im-rich-bitch-core/` | I.M R.I.C.H Bit.C.H (Flutter web build) |
+| `/apps/da-og-guardian/` | Da OG (Flutter web build) |
+| `/apps/x-act-le/` | X ACT LE (React shell; API proxied at `/apps/x-act-le/api/...`) |
+| `/apps/dead-ass-extension/` | D.E.A.D@$$ install guide + zip download (extensions cannot run inside a web page) |
+| `/api/hub/status` | App status and access URLs (JSON) |
+
+Open the same link on dev.1, dev.2, the host desktop and phones. The hub is responsive, so it works on small screens. On a local network, the hub prints and shows its network links. On the Freebuff cloud, use the preview panel link; it works on any device with internet access.
+
+Start up and agent notes: see [`AGENTS.md`](AGENTS.md).
+
 ## 🚀 Quick Deployment Guide
 
 To run any project, go to its folder inside `d*JENNerate-Apps-Co`:
@@ -70,9 +98,11 @@ flutter build web                                            # optional web buil
 # Chrome extension
 (cd dead-ass-extension && npm install && npm run build)      # load dist/ unpacked in Chrome
 
-# X ACT LE
+# X ACT LE standalone
 (cd x-act-le && npm install && npm run build && npm start)   # open http://localhost:3000
 ```
+
+To run every app together on one link, use the preview hub above instead.
 
 ## 📜 Licensing & Ownership Manifest
 Copyright (c) 2026 D*JENNerate APPS.Co. All rights reserved.

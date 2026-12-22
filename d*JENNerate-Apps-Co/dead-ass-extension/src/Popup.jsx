@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -9,10 +9,12 @@ export default function Popup() {
   const [error, setError] = useState('');
   const [matchCount, setMatchCount] = useState(null);
   const [pageNote, setPageNote] = useState('');
+  const touchedRef = useRef(false);
 
   useEffect(() => {
     chrome.storage.local.get({ watchedEmails: [] }).then((result) => {
-      setWatched(result.watchedEmails);
+      // Do not overwrite entries the user added before the first load finished.
+      if (!touchedRef.current) setWatched(result.watchedEmails);
       setReady(true);
     });
   }, []);
@@ -40,6 +42,7 @@ export default function Popup() {
   }, [watched, ready]);
 
   function save(list) {
+    touchedRef.current = true;
     setWatched(list);
     chrome.storage.local.set({ watchedEmails: list });
   }

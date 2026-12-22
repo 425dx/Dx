@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>D*JENNerate APPS.Co — Preview Hub</title>
+    <link rel="stylesheet" href="/hub.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23f7931a'%3EDJ%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <span class="logo">DJ</span>
+          <div>
+            <h1>D*JENNerate APPS.Co</h1>
+            <p>Preview Hub</p>
+          </div>
+        </div>
+        <div class="share">
+          <span class="label">Open on any device</span>
+          <button id="copy-link" class="copy" type="button" title="Copy this link">
+            <code id="share-url"></code>
+            <span id="copy-text">Copy link</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">One link · every device</p>
+        <h2>All apps. One place.</h2>
+        <p class="lead">
+          Open an app below. Each one runs in this same tab and fits phones, tablets and desktops.
+          Use the same link on dev.1, dev.2 and the host desktop.
+        </p>
+        <div class="status-line">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-line">Checking apps…</span>
+          <button id="refresh" class="link-btn" type="button">Refresh</button>
+        </div>
+      </section>
+
+      <section id="apps" class="grid" aria-live="polite"></section>
+
+      <section id="lan-panel" class="lan" hidden>
+        <h3>On your network</h3>
+        <p class="hint">
+          Run the hub on your host desktop, then open one of these links on dev.1, dev.2 or a phone
+          that is on the same network.
+        </p>
+        <ul id="lan-list"></ul>
+      </section>
+
+      <footer class="foot">
+        <p>Build: <code>node tools/build-all.mjs</code> · Preview: <code>node tools/hub/server.mjs</code> · Verify: <code>cd tools &amp;&amp; npm run verify</code></p>
+        <p>All checks and data stay on this machine. No app sends your data to a server.</p>
+      </footer>
+    </div>
+    <script src="/hub.js" type="module"></script>
+  </body>
+</html>

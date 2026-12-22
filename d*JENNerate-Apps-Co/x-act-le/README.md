@@ -27,6 +27,8 @@ npm run dev        # API on 8787, Vite on 5173 with /api proxy
 
 Set `PORT` to change the server port (default 3000).
 
+From the repo preview hub (`node tools/hub/server.mjs`): the shell is open at `/apps/x-act-le/` and the hub starts this API for you on `127.0.0.1:8787` and proxies `/apps/x-act-le/api/...`. The UI calls `api/...` relative paths so one build works at the root and under the hub.
+
 ## API
 
 | Method | Path | Use |

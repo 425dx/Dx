@@ -23,6 +23,10 @@ npm install
 npm run build          # output in dist/
 ```
 
+## Preview and download
+
+From the repo preview hub (`node tools/hub/server.mjs`), open `/apps/dead-ass-extension/` for install steps, screenshots and a zip download of `dist/`. An extension cannot run inside a web page, so the hub shows a guide instead of trying to embed the popup. `cd tools && npm run verify` loads the extension in Chromium and checks the popup, banner and badge.
+
 ## Load in Chrome
 
 1. Open `chrome://extensions`.

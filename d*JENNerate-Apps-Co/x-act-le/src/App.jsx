@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
+// Relative path: works at the root, in Vite dev, and under /apps/x-act-le/ in the preview hub.
 async function api(path, options = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`api${path}`, {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   });
