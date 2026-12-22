@@ -1,3 +1,54 @@
+// Brand splash shown when the hub opens: /brand/intro.mp4, then /brand/logo.png, then the DJ mark.
+(function initSplash() {
+  const splash = document.getElementById('splash');
+  if (!splash) return;
+  const video = document.getElementById('splash-video');
+  const logo = document.getElementById('splash-logo');
+  const mark = document.getElementById('splash-mark');
+  let finished = false;
+  let timer = null;
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(timer);
+    splash.classList.add('splash--leaving');
+    window.setTimeout(() => splash.remove(), 460);
+  }
+
+  function arm(ms) {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(finish, ms);
+  }
+
+  function show(stage) {
+    video.hidden = stage !== 'video';
+    logo.hidden = stage !== 'image';
+    mark.hidden = stage !== 'mark';
+    if (stage === 'video') {
+      arm(6000);
+      video.src = '/brand/intro.mp4';
+      const playing = video.play();
+      if (playing && playing.catch) playing.catch(() => {});
+    } else if (stage === 'image') {
+      arm(2400);
+      logo.src = '/brand/logo.png';
+    } else {
+      arm(2000);
+    }
+  }
+
+  splash.addEventListener('click', finish);
+  video.addEventListener('ended', finish);
+  video.addEventListener('error', () => {
+    if (!finished && !video.hidden) show('image');
+  });
+  logo.addEventListener('error', () => {
+    if (!finished && !logo.hidden) show('mark');
+  });
+  show('video');
+})();
+
 const META = {
   'im-rich-bitch-core': {
     icon: '₿',

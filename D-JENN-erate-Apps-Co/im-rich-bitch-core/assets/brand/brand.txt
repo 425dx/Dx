@@ -1,0 +1,4 @@
+Brand assets for the splash screen.
+
+logo.png and intro.mp4 are copied here from D-JENN-erate-Apps-Co/brand by tools/build-all.mjs.
+Do not edit files here by hand. Drop the real logo in D-JENN-erate-Apps-Co/brand/ instead.

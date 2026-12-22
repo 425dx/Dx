@@ -10,6 +10,7 @@
 //   /apps/dead-ass-extension/      extension guide page
 //   /downloads/dead-ass-extension.zip
 //   /previews/<file>               screenshots
+//   /brand/<file>                  company logo / intro video
 //   /api/hub/status                app status and access URLs
 import http from 'node:http';
 import fs from 'node:fs';
@@ -25,6 +26,7 @@ const repoRoot = path.resolve(toolsDir, '..');
 const companyDir = path.join(repoRoot, 'D-JENN-erate-Apps-Co');
 const publicDir = path.join(__dirname, 'public');
 const previewsDir = path.join(repoRoot, 'previews');
+const brandDir = path.join(companyDir, 'brand');
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -351,6 +353,10 @@ async function handle(req, res) {
 
   if (pathname === '/previews' || pathname.startsWith('/previews/')) {
     return serveStaticDir(previewsDir, pathname.slice('/previews/'.length), req, res);
+  }
+
+  if (pathname === '/brand' || pathname.startsWith('/brand/')) {
+    return serveStaticDir(brandDir, pathname.slice('/brand/'.length), req, res);
   }
 
   if (pathname === '/downloads/dead-ass-extension.zip') {

@@ -106,6 +106,8 @@ try {
   await check('hub dashboard', async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
     await page.goto(`${HUB_URL}/`, { waitUntil: 'load' });
+    await page.waitForSelector('#splash', { timeout: 4000 });
+    await page.waitForSelector('#splash', { state: 'detached', timeout: 12000 });
     await page.waitForSelector('.card', { timeout: 10000 });
     const cards = await page.locator('.card').count();
     assert(cards === 4, `expected 4 app cards, found ${cards}`);
@@ -123,7 +125,7 @@ try {
       page.on('pageerror', (err) => errors.push(String(err)));
       await page.goto(`${HUB_URL}/apps/${slug}/`, { waitUntil: 'load', timeout: 30000 });
       await page.waitForSelector('flutter-view', { timeout: 25000 });
-      await sleep(4000);
+      await sleep(4600); // brand splash (2.4s) + fade, then app
       await page.screenshot({ path: path.join(previewsDir, `${slug}.png`) });
       assert(errors.length === 0, `page error: ${errors[0]}`);
       await page.close();
@@ -134,6 +136,8 @@ try {
   await check('x-act-le: UI and API through the hub', async () => {
     const page = await browser.newPage({ viewport: { width: 900, height: 940 }, deviceScaleFactor: 2 });
     await page.goto(`${HUB_URL}/apps/x-act-le/`, { waitUntil: 'load' });
+    await page.waitForSelector('.brand-splash', { timeout: 5000 });
+    await page.waitForSelector('.brand-splash', { state: 'detached', timeout: 12000 });
     await page.waitForSelector('.chip', { timeout: 10000 });
     const chips = await page.locator('.chip').allInnerTexts();
     assert(

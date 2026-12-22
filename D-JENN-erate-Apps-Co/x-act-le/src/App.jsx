@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import BrandSplash from './BrandSplash.jsx';
+
 // Relative path: works at the root, in Vite dev, and under /apps/x-act-le/ in the preview hub.
 async function api(path, options = {}) {
   const res = await fetch(`api${path}`, {
@@ -15,6 +17,7 @@ const ROLES = ['owner', 'admin', 'member'];
 const PLANS = ['starter', 'pro'];
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [tenants, setTenants] = useState([]);
   const [activeId, setActiveId] = useState(null);
   const [detail, setDetail] = useState(null);
@@ -119,6 +122,7 @@ export default function App() {
 
   return (
     <div className="phone">
+      {!introDone && <BrandSplash onDone={() => setIntroDone(true)} />}
       <div className="phone__bar">
         <span>X ACT LE</span>
         <span>Tenant shell</span>

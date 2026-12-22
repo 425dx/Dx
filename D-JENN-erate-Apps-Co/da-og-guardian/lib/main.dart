@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'pages/devices_page.dart';
 import 'pages/plans_page.dart';
+import 'widgets/brand_splash.dart';
 
 void main() {
   runApp(const DaOgApp());
@@ -23,7 +24,7 @@ class DaOgApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const HomeShell(),
+      home: const BrandGate(appName: 'Da OG', child: HomeShell()),
     );
   }
 }

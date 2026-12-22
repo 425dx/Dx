@@ -77,8 +77,11 @@ cd tools && npm run verify        # check every app type in Chromium, refresh pr
 | `/apps/x-act-le/` | X ACT LE (React shell; API proxied at `/apps/x-act-le/api/...`) |
 | `/apps/dead-ass-extension/` | D.E.A.D@$$ install guide + zip download (extensions cannot run inside a web page) |
 | `/api/hub/status` | App status and access URLs (JSON) |
+| `/brand/<file>` | Company logo or intro video from `D-JENN-erate-Apps-Co/brand/` |
 
 Open the same link on dev.1, dev.2, the host desktop and phones. The hub is responsive, so it works on small screens. On a local network, the hub prints and shows its network links. On the Freebuff cloud, use the preview panel link; it works on any device with internet access.
+
+Every app shows the company brand screen first when it opens. Put the company logo (`logo.png`) or intro video (`intro.mp4`) from Google Drive in `D-JENN-erate-Apps-Co/brand/`, then run `node tools/build-all.mjs`. Details: [`D-JENN-erate-Apps-Co/brand/README.md`](D-JENN-erate-Apps-Co/brand/README.md).
 
 Start up and agent notes: see [`AGENTS.md`](AGENTS.md).
 

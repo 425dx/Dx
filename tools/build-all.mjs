@@ -26,6 +26,27 @@ const only = new Set(process.argv.slice(2).filter((arg) => !arg.startsWith('-'))
 const want = (slug) => only.size === 0 || only.has(slug);
 const isWindows = process.platform === 'win32';
 
+// Company brand assets (logo or intro video) live in D-JENN-erate-Apps-Co/brand/.
+// Copy them into the apps that bundle their own assets.
+const brandDir = path.join(companyDir, 'brand');
+const BRAND_FILES = ['logo.png', 'intro.mp4', 'intro.webm'];
+
+function copyBrand(targetDir) {
+  fs.mkdirSync(targetDir, { recursive: true });
+  let copied = 0;
+  for (const name of BRAND_FILES) {
+    const source = path.join(brandDir, name);
+    const target = path.join(targetDir, name);
+    if (fs.existsSync(source)) {
+      fs.copyFileSync(source, target);
+      copied += 1;
+    } else if (fs.existsSync(target)) {
+      fs.rmSync(target);
+    }
+  }
+  return copied;
+}
+
 function run(command, args, cwd) {
   console.log(`\n$ ${command} ${args.join(' ')}   (${path.relative(repoRoot, cwd)})`);
   const result = spawnSync(command, args, {
@@ -61,6 +82,10 @@ for (const app of FLUTTER_APPS.filter((item) => want(item.slug))) {
         'Flutter 3.50.4 was not found. Install it with: ./D-JENN-erate-Apps-Co/scripts/install-flutter.sh',
       );
     }
+    const brandCopied = copyBrand(path.join(app.dir, 'assets', 'brand'));
+    if (brandCopied > 0) {
+      console.log(`Brand assets: copied ${brandCopied} file(s) into ${app.slug}/assets/brand`);
+    }
     run(flutterBin, ['pub', 'get'], app.dir);
     run(flutterBin, ['build', 'web', '--base-href', `/apps/${app.slug}/`], app.dir);
     console.log(`Built ${app.slug} -> D-JENN-erate-Apps-Co/${app.slug}/build/web`);
@@ -72,6 +97,12 @@ for (const app of FLUTTER_APPS.filter((item) => want(item.slug))) {
 
 for (const app of NPM_APPS.filter((item) => want(item.slug))) {
   try {
+    if (app.slug === 'x-act-le') {
+      const brandCopied = copyBrand(path.join(app.dir, 'public', 'brand'));
+      if (brandCopied > 0) {
+        console.log(`Brand assets: copied ${brandCopied} file(s) into x-act-le/public/brand`);
+      }
+    }
     if (!fs.existsSync(path.join(app.dir, 'node_modules'))) {
       run('npm', ['install', '--no-audit', '--no-fund'], app.dir);
     }

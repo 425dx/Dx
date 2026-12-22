@@ -31,6 +31,11 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+
+# Brand assets copied from ../brand by tools/build-all.mjs
+/assets/brand/logo.png
+/assets/brand/intro.mp4
+/assets/brand/intro.webm
 /coverage/
 
 # Symbolication related

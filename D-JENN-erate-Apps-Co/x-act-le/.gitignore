@@ -3,3 +3,5 @@ dist/
 data/
 *.db
 *.log
+# Copied from ../brand by tools/build-all.mjs
+public/brand/

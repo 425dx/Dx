@@ -31,6 +31,94 @@ a {
   color: inherit;
 }
 
+/* Brand splash shown when the hub opens */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px;
+  background:
+    radial-gradient(700px 420px at 20% 0%, rgba(247, 147, 26, 0.16), transparent 60%),
+    radial-gradient(600px 380px at 100% 100%, rgba(251, 113, 133, 0.12), transparent 55%),
+    #0b0f17;
+  color: #e8edf5;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.42s ease;
+}
+
+.splash--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash__media {
+  max-width: min(70vw, 340px);
+  max-height: 50vh;
+  border-radius: 18px;
+  object-fit: contain;
+  animation: splash-rise 0.9s ease-out both;
+}
+
+.splash__mark {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #10141a;
+  background: linear-gradient(135deg, #f7931a, #fb7185);
+  box-shadow: 0 0 44px rgba(247, 147, 26, 0.45);
+  animation: splash-rise 0.9s ease-out both;
+}
+
+.splash__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  animation: splash-rise 0.9s ease-out both;
+}
+
+.splash__text strong {
+  font-size: 20px;
+  letter-spacing: 0.3px;
+}
+
+.splash__text span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__media,
+  .splash__mark,
+  .splash__text {
+    animation: none;
+  }
+}
+
 .wrap {
   max-width: 1120px;
   margin: 0 auto;

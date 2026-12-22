@@ -4,6 +4,7 @@ import 'models.dart';
 import 'pages/about_page.dart';
 import 'pages/dashboard_page.dart';
 import 'pages/wallets_page.dart';
+import 'widgets/brand_splash.dart';
 
 void main() {
   runApp(const ImRichApp());
@@ -25,7 +26,10 @@ class ImRichApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const HomeShell(),
+      home: const BrandGate(
+        appName: 'I.M R.I.C.H Bit.C.H',
+        child: HomeShell(),
+      ),
     );
   }
 }
