@@ -7,6 +7,18 @@ The folder name is safe on Windows, macOS and Linux.
 cd D-JENN-erate-Apps-Co
 ```
 
+## Brand splash rule (all apps, existing and future)
+
+**Rule:** every app in this repo must show the D*JENNerate brand splash as its first screen. This applies to every existing app and to every new app added later.
+
+- The splash plays `brand/intro.mp4` (the D*JENNerate animation, muted, 10 s). It ends when the video ends or when the user clicks or taps. If the video is missing or cannot play, it falls back to `brand/logo.png` (about 2.4 s), then to the built-in "DJ" mark (about 2 s). Then the app fades in.
+- Shared template (single source of truth): `D-JENN-erate-Apps-Co/brand/splash/` — `flutter/brand_splash.dart` (Flutter), `web/BrandSplash.jsx` + `web/brand-splash.css` (React), `web-static/` (plain HTML). Details: `brand/splash/README.md`.
+- Never edit the splash copy inside an app directly. Edit the template, then run `node tools/build-all.mjs`. It discovers every app folder, copies `brand/logo.png` + `brand/intro.mp4` into the app, syncs the template into the app, and builds it.
+- New Flutter app: folder `D-JENN-erate-Apps-Co/<slug>/` with `pubspec.yaml` (`video_player` dependency, `assets/brand/` asset entry) and `BrandGate(appName: '<App Name>', child: ...)` wrapping the first screen in `lib/main.dart`.
+- New React/web app: folder `D-JENN-erate-Apps-Co/<slug>/` with `package.json` (`build` script writing to `dist/`) and a `public/` folder. Create a placeholder `src/BrandSplash.jsx` to opt in (build-all fills it and `src/brand-splash.css` from the template), then render `<BrandSplash appName="<App Name>" onDone={...} />` before the app UI.
+- `cd tools && npm run verify` checks this rule: brand files exist, every app uses the synced template and shows the splash, and every built app bundles `intro.mp4` + `logo.png`. A missing or different splash fails verify.
+- Do not replace the brand splash with another first screen, or change `brand/intro.mp4` / `brand/logo.png`, without the user's approval.
+
 ## Tooling in this repo
 
 | Tool | Where | Use |
@@ -49,15 +61,18 @@ PORT=8080 API_PORT=8788 node tools/hub/server.mjs   # avoid an API port clash
 cd tools && npm run verify
 ```
 
-## Brand splash screen (`D-JENN-erate-Apps-Co/brand/`)
+## Brand splash details (`D-JENN-erate-Apps-Co/brand/`)
 
-Every app shows a company brand screen first when it opens:
+The rule is at the top of this file. Implementation map:
 
-- Preview hub dashboard: overlay in `tools/hub/public/index.html` + `hub.js`; tries `/brand/intro.mp4` (muted video, max 12s), then `/brand/logo.png`, then the built-in "DJ" mark. Click or wait to skip.
-- X ACT LE: `src/BrandSplash.jsx`; tries `brand/intro.mp4` (muted video, max 12s), then `brand/logo.png`, then the mark. `tools/build-all.mjs` copies brand files into `x-act-le/public/brand/`.
-- Flutter apps: `lib/widgets/brand_splash.dart` (`BrandGate`, uses `video_player`); plays bundled `assets/brand/intro.mp4` (muted, max 12s, ends on video end), falls back to `assets/brand/logo.png` or the mark for 2.4s if no video. Tap to skip. `tools/build-all.mjs` copies brand files into each app's `assets/brand/`.
-- Brand files supported: `logo.png` (image) and `intro.mp4` / `intro.webm` (video). Real files go in `D-JENN-erate-Apps-Co/brand/`; do not add files to the app copies by hand.
-- While no logo/video is in `brand/`, every app shows the built-in "DJ" mark. `tools/verify-all.mjs` waits for the splash to close before taking screenshots (longer wait when `brand.video` is present).
+- Brand files: `brand/intro.mp4` (D*JENNerate animation, H.264 + AAC, 10 s) and `brand/logo.png` (emblem, 512×512). Both are present. `tools/build-all.mjs` copies them into every Flutter app (`assets/brand/`) and every web app with a `public/` folder (`public/brand/`, so Vite outputs `dist/brand/`).
+- Template: `brand/splash/flutter/brand_splash.dart`, `brand/splash/web/BrandSplash.jsx`, `brand/splash/web/brand-splash.css`, `brand/splash/web-static/`. `tools/brand-splash.mjs` discovers apps (`pubspec.yaml` = Flutter, `package.json` = npm), copies brand files, syncs the template, and reports rule problems. `tools/build-all.mjs` calls it before building; `tools/verify-all.mjs` runs `brandSplashProblems()` as the "brand splash rule" check.
+- Flutter apps: `lib/widgets/brand_splash.dart` (synced copy of the template; `BrandGate` + `video_player`). Plays `assets/brand/intro.mp4` muted, max 12 s, ends on video end, falls back to `assets/brand/logo.png` or the mark. Tap to skip.
+- X ACT LE: `src/BrandSplash.jsx` + `src/brand-splash.css` (synced copies); `App.jsx` renders `<BrandSplash appName="X ACT LE" onDone={...} />`. Loads relative `brand/intro.mp4`.
+- D.E.A.D@$$ extension popup: `src/BrandSplash.jsx` + `src/brand-splash.css` (synced copies); `Popup.jsx` renders `<BrandSplash appName="D.E.A.D@$$" onDone={...} />`. The video is bundled from `public/brand/` into `dist/brand/`. Verify clicks the splash to skip it before testing the watch list.
+- Preview hub dashboard: overlay in `tools/hub/public/index.html` + `hub.js`; tries `/brand/intro.mp4`, then `/brand/logo.png`, then the mark. Click or wait to skip.
+- All splash screens cap the video at 12 s, skip on click/tap, and fade out (about 0.42 s). `tools/verify-all.mjs` waits for the splash to close before taking app screenshots (13 s wait for Flutter apps when `brand.video` is present).
+- `assets/brand/brand.txt` in the Flutter apps is old placeholder documentation and is not used by the splash.
 
 ## App notes for agents
 
@@ -90,5 +105,5 @@ Every app shows a company brand screen first when it opens:
 
 - Freebuff cloud preview exposes only port 3000, so keep the hub on 3000 there (`PORT=3000`). The preview URL works from any device with internet access.
 - When the hub runs on the host desktop, its printed network URLs (also in `/api/hub/status` and the hub's "On your network" panel) work from dev.1, dev.2, phones and tablets on the same LAN.
-- Git-ignored: `D-JENN-erate-Apps-Co/.flutter-sdk/`, `**/node_modules/`, `**/build/`, `**/dist/`, `x-act-le/data/`. Do not commit them.
+- Git-ignored: `D-JENN-erate-Apps-Co/.flutter-sdk/`, `**/node_modules/`, `**/build/`, `**/dist/`, `x-act-le/data/`, and the brand copies synced into apps (`**/public/brand/`, Flutter `assets/brand/logo.png` + `intro.mp4`). Brand files are committed once in `D-JENN-erate-Apps-Co/brand/`. Do not commit the copies.
 - Screenshots belong in `previews/` and are refreshed by `tools/verify-all.mjs`.

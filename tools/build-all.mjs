@@ -1,51 +1,26 @@
-// Builds all apps so the preview hub can serve them on one origin.
+// Builds every app so the preview hub can serve them on one origin.
 //   node tools/build-all.mjs                  build everything
-//   node tools/build-all.mjs x-act-le        build one app
+//   node tools/build-all.mjs x-act-le        build one app (slug)
 //
-// Flutter web builds use --base-href /apps/<slug>/ so they work under the hub.
+// Apps are discovered from D-JENN-erate-Apps-Co/<slug>/:
+//   pubspec.yaml  -> Flutter web app (built with --base-href /apps/<slug>/)
+//   package.json  -> npm app (runs "npm run build")
+// Before each build, brand files (brand/logo.png, brand/intro.mp4) are copied into the app and
+// the shared D*JENNerate splash template (brand/splash/) is synced into the app.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const toolsDir = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(toolsDir, '..');
-const companyDir = path.join(repoRoot, 'D-JENN-erate-Apps-Co');
-
-const FLUTTER_APPS = [
-  { slug: 'im-rich-bitch-core', dir: path.join(companyDir, 'im-rich-bitch-core') },
-  { slug: 'da-og-guardian', dir: path.join(companyDir, 'da-og-guardian') },
-];
-
-const NPM_APPS = [
-  { slug: 'x-act-le', dir: path.join(companyDir, 'x-act-le') },
-  { slug: 'dead-ass-extension', dir: path.join(companyDir, 'dead-ass-extension') },
-];
+import {
+  companyDir,
+  copyBrandFiles,
+  discoverApps,
+  repoRoot,
+  syncSplash,
+} from './brand-splash.mjs';
 
 const only = new Set(process.argv.slice(2).filter((arg) => !arg.startsWith('-')));
 const want = (slug) => only.size === 0 || only.has(slug);
 const isWindows = process.platform === 'win32';
-
-// Company brand assets (logo or intro video) live in D-JENN-erate-Apps-Co/brand/.
-// Copy them into the apps that bundle their own assets.
-const brandDir = path.join(companyDir, 'brand');
-const BRAND_FILES = ['logo.png', 'intro.mp4', 'intro.webm'];
-
-function copyBrand(targetDir) {
-  fs.mkdirSync(targetDir, { recursive: true });
-  let copied = 0;
-  for (const name of BRAND_FILES) {
-    const source = path.join(brandDir, name);
-    const target = path.join(targetDir, name);
-    if (fs.existsSync(source)) {
-      fs.copyFileSync(source, target);
-      copied += 1;
-    } else if (fs.existsSync(target)) {
-      fs.rmSync(target);
-    }
-  }
-  return copied;
-}
 
 function run(command, args, cwd) {
   console.log(`\n$ ${command} ${args.join(' ')}   (${path.relative(repoRoot, cwd)})`);
@@ -74,40 +49,35 @@ function findFlutter() {
 let failed = 0;
 let flutterBin = null;
 
-for (const app of FLUTTER_APPS.filter((item) => want(item.slug))) {
+for (const app of discoverApps().filter((item) => want(item.slug))) {
   try {
-    if (!flutterBin) flutterBin = findFlutter();
-    if (!flutterBin) {
-      throw new Error(
-        'Flutter 3.50.4 was not found. Install it with: ./D-JENN-erate-Apps-Co/scripts/install-flutter.sh',
-      );
-    }
-    const brandCopied = copyBrand(path.join(app.dir, 'assets', 'brand'));
+    const brandCopied = copyBrandFiles(app);
     if (brandCopied > 0) {
-      console.log(`Brand assets: copied ${brandCopied} file(s) into ${app.slug}/assets/brand`);
+      const rel = app.kind === 'flutter' ? 'assets/brand' : 'public/brand';
+      console.log(`Brand assets: copied ${brandCopied} file(s) into ${app.slug}/${rel}`);
     }
-    run(flutterBin, ['pub', 'get'], app.dir);
-    run(flutterBin, ['build', 'web', '--base-href', `/apps/${app.slug}/`], app.dir);
-    console.log(`Built ${app.slug} -> D-JENN-erate-Apps-Co/${app.slug}/build/web`);
-  } catch (err) {
-    failed += 1;
-    console.error(`FAILED ${app.slug}: ${err.message}`);
-  }
-}
+    const synced = syncSplash(app);
+    if (synced.length > 0) {
+      console.log(`Splash template: updated ${synced.join(', ')}`);
+    }
 
-for (const app of NPM_APPS.filter((item) => want(item.slug))) {
-  try {
-    if (app.slug === 'x-act-le') {
-      const brandCopied = copyBrand(path.join(app.dir, 'public', 'brand'));
-      if (brandCopied > 0) {
-        console.log(`Brand assets: copied ${brandCopied} file(s) into x-act-le/public/brand`);
+    if (app.kind === 'flutter') {
+      if (!flutterBin) flutterBin = findFlutter();
+      if (!flutterBin) {
+        throw new Error(
+          'Flutter 3.50.4 was not found. Install it with: ./D-JENN-erate-Apps-Co/scripts/install-flutter.sh',
+        );
       }
+      run(flutterBin, ['pub', 'get'], app.dir);
+      run(flutterBin, ['build', 'web', '--base-href', `/apps/${app.slug}/`], app.dir);
+      console.log(`Built ${app.slug} -> D-JENN-erate-Apps-Co/${app.slug}/build/web`);
+    } else {
+      if (!fs.existsSync(path.join(app.dir, 'node_modules'))) {
+        run('npm', ['install', '--no-audit', '--no-fund'], app.dir);
+      }
+      run('npm', ['run', 'build'], app.dir);
+      console.log(`Built ${app.slug}`);
     }
-    if (!fs.existsSync(path.join(app.dir, 'node_modules'))) {
-      run('npm', ['install', '--no-audit', '--no-fund'], app.dir);
-    }
-    run('npm', ['run', 'build'], app.dir);
-    console.log(`Built ${app.slug}`);
   } catch (err) {
     failed += 1;
     console.error(`FAILED ${app.slug}: ${err.message}`);

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import BrandSplash from './BrandSplash.jsx';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Popup() {
+  const [introDone, setIntroDone] = useState(false);
   const [watched, setWatched] = useState([]);
   const [ready, setReady] = useState(false);
   const [email, setEmail] = useState('');
@@ -68,7 +70,9 @@ export default function Popup() {
   }
 
   return (
-    <main className="w-80 bg-slate-950 p-4 text-slate-100">
+    <>
+      {!introDone && <BrandSplash appName="D.E.A.D@$$" onDone={() => setIntroDone(true)} />}
+      <main className="w-80 bg-slate-950 p-4 text-slate-100">
       <header className="mb-4">
         <h1 className="text-lg font-bold tracking-tight text-rose-400">D.E.A.D@$$</h1>
         <p className="text-xs text-slate-400">Duplicate Email Alarm</p>
@@ -141,6 +145,7 @@ export default function Popup() {
       <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
         All checks run in your browser. No data leaves your device.
       </p>
-    </main>
+      </main>
+    </>
   );
 }

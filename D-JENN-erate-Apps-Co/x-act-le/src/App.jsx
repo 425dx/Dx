@@ -122,7 +122,7 @@ export default function App() {
 
   return (
     <div className="phone">
-      {!introDone && <BrandSplash onDone={() => setIntroDone(true)} />}
+      {!introDone && <BrandSplash appName="X ACT LE" onDone={() => setIntroDone(true)} />}
       <div className="phone__bar">
         <span>X ACT LE</span>
         <span>Tenant shell</span>

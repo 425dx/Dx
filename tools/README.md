@@ -41,7 +41,7 @@ node tools/build-all.mjs                 # all apps
 node tools/build-all.mjs x-act-le        # one app (slug)
 ```
 
-Flutter web builds use `--base-href /apps/<slug>/` so they work under the hub. X ACT LE is built with Vite `base: './'` and relative `api/...` calls.
+App folders are discovered from `D-JENN-erate-Apps-Co/<slug>/`: `pubspec.yaml` means Flutter (`--base-href /apps/<slug>/`), `package.json` means npm (`npm run build`). Before each build, the brand files (`brand/logo.png`, `brand/intro.mp4`) are copied into the app and the shared splash template (`brand/splash/`) is synced into it (helpers in `tools/brand-splash.mjs`). X ACT LE is built with Vite `base: './'` and relative `api/...` calls.
 
 ## Verify in Chromium
 
@@ -49,7 +49,7 @@ Flutter web builds use `--base-href /apps/<slug>/` so they work under the hub. X
 cd tools && npm run verify
 ```
 
-Starts a temporary hub on port 3100 (API 8789), checks the dashboard, both Flutter web builds, X ACT LE (UI + API through the proxy) and the Chrome extension (loads `dist/` unpacked, adds a watched email, checks the banner and toolbar badge), then saves screenshots in `previews/`.
+Starts a temporary hub on port 3100 (API 8789), checks the brand splash rule (shared template synced into every app, `intro.mp4` + `logo.png` bundled in every built app), the dashboard, both Flutter web builds, X ACT LE (UI + API through the proxy) and the Chrome extension (loads `dist/` unpacked, checks and skips the popup splash, adds a watched email, checks the banner and toolbar badge), then saves screenshots in `previews/`.
 
 Environment variables: `VERIFY_PORT`, `VERIFY_API_PORT`. If Chromium cannot start in a minimal container, run with `FONTCONFIG_FILE` and `LD_LIBRARY_PATH` pointing at installed system libraries, or run on a machine with a normal desktop.
 

@@ -12,6 +12,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brandSplashProblems } from './brand-splash.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
@@ -101,6 +102,12 @@ try {
       return 'ready';
     });
   }
+
+  await check('brand splash rule: D*JENNerate animation template in every app', async () => {
+    const problems = brandSplashProblems();
+    assert(problems.length === 0, problems.join('; '));
+    return 'template synced; intro.mp4 + logo.png in every built app';
+  });
 
   browser = await launchChromium();
 
@@ -195,6 +202,14 @@ try {
 
       const popup = await context.newPage();
       await popup.goto(`chrome-extension://${extensionId}/popup.html`);
+      await popup.waitForSelector('.brand-splash', { timeout: 8000 });
+      const splashSrc = await popup.locator('.brand-splash video').getAttribute('src');
+      assert(
+        splashSrc && splashSrc.endsWith('brand/intro.mp4'),
+        `extension popup splash video src: ${splashSrc}`,
+      );
+      await popup.click('.brand-splash');
+      await popup.waitForSelector('.brand-splash', { state: 'detached', timeout: 5000 });
       await popup.waitForSelector('#watch-email');
       await popup.fill('#watch-email', 'test@example.com');
       await popup.click('button[type=submit]');

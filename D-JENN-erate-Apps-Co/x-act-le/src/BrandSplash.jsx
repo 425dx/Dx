@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import './brand-splash.css';
 
-// First screen: company logo or intro video from brand/, with the built-in mark as fallback.
-export default function BrandSplash({ onDone }) {
+// D*JENNerate APPS.Co default splash (shared template).
+// First screen of the app: brand/intro.mp4, then brand/logo.png, then the built-in "DJ" mark.
+// Do not edit the copy inside an app; edit this template and run: node tools/build-all.mjs
+export default function BrandSplash({ appName, onDone }) {
   const [stage, setStage] = useState('video');
   const [leaving, setLeaving] = useState(false);
   const finished = useRef(false);
@@ -52,7 +55,7 @@ export default function BrandSplash({ onDone }) {
       {stage === 'mark' && <div className="brand-splash__mark">DJ</div>}
       <div className="brand-splash__text">
         <strong>D*JENNerate APPS.Co</strong>
-        <span>X ACT LE</span>
+        <span>{appName}</span>
       </div>
     </div>
   );

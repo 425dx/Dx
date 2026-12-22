@@ -1,32 +1,20 @@
 # brand/
 
-Company brand assets for the first screen (splash) of every app.
+Company brand assets for the first screen (splash) of every app. This is the default splash for all existing and future apps in this repo.
 
-## Add the logo or video here
+## Files
 
-Put the file from Google Drive in this folder with one of these names:
+- `intro.mp4` — the D*JENNerate animation (H.264 + AAC, 1280×720, 10 s, 6.1 MB). Plays muted on every app, then the app fades in when the video ends. A click or tap skips it. Source: "Djennerate apps Co" folder in Google Drive (`Brand/intro.mp4`, 7.6 MB HEVC original). Converted to H.264 so all browsers and devices can play it.
+- `logo.png` — D*JENNerate emblem (512×512 PNG). Shown for about 2.4 s when there is no video or the video cannot play. Falls back to the built-in "DJ" mark if it is also missing.
+- `splash/` — the shared splash template and the rule. See `splash/README.md`.
 
-- `intro.mp4` — company intro video (H.264 MP4, no sound needed). Plays muted on every app (preview hub, X ACT LE and both Flutter apps), then the app fades out of the splash. If it is missing or cannot play, the app falls back to `logo.png`, then to the built-in "DJ" mark.
-- `logo.png` — company logo image (PNG). Shown for about 2.4 seconds when there is no video, then the app fades in.
+## Do not edit the copies inside apps
 
-Then rebuild:
+`node tools/build-all.mjs` copies `logo.png` and `intro.mp4` into each app (Flutter `assets/brand/`, web `public/brand/`, preview hub serves this folder directly at `/brand/...`) and syncs the splash template from `splash/` into each app. Edit files here, then rebuild.
 
 ```bash
 node tools/build-all.mjs
+cd tools && npm run verify
 ```
 
-`build-all.mjs` copies `logo.png` / `intro.mp4` into each app:
-
-- `im-rich-bitch-core/assets/brand/` and `da-og-guardian/assets/brand/` (bundled Flutter assets)
-- `x-act-le/public/brand/` (Vite public folder)
-- The preview hub serves this folder directly at `/brand/...`
-
-## Current state
-
-No logo or video file is in this folder yet. Every app shows the built-in "DJ" mark and the company name until the file is added.
-
-## Notes
-
-- Video playback uses the `video_player` package in the Flutter apps and a plain HTML video element on the web screens.
-- A tap or click skips the splash at any time.
-- Do not commit large video files to git if you do not want the repo size to grow.
+`verify` fails if the brand files are missing, if an app does not use the shared splash template, or if a built app does not bundle the brand files.
