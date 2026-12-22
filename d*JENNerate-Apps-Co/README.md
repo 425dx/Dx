@@ -1,0 +1,57 @@
+# D*JENNerate APPS.Co — app folder
+
+This folder holds all four D*JENNerate APPS.Co starter apps. Each app is in its own folder.
+
+| Folder | App | Type | Run |
+| --- | --- | --- | --- |
+| `im-rich-bitch-core/` | I.M R.I.C.H Bit.C.H | Flutter mining dashboard | `flutter run` |
+| `da-og-guardian/` | Da OG | Flutter device dashboard | `flutter run` |
+| `dead-ass-extension/` | D.E.A.D@$$ | Chrome extension (React + Tailwind) | `npm run build`, load `dist/` in Chrome |
+| `x-act-le/` | X ACT LE | React + Node + SQLite web app | `npm run build && npm start` |
+
+Each app folder has its own README with details, files and data notes. Screenshots of every app are in [`../previews/`](../previews/).
+
+## Flutter 3.50.4 for this repo
+
+The Flutter version is pinned in `.flutter-version` (and `.fvmrc`).
+The SDK is installed in `.flutter-sdk/` (ignored by git and not committed).
+If the folder is missing, install it again:
+
+```bash
+./scripts/install-flutter.sh
+```
+
+Use it from this folder:
+
+```bash
+export PATH="$PWD/.flutter-sdk/bin:$PATH"
+cd im-rich-bitch-core && flutter run
+```
+
+The two Flutter apps use Dart 3.14 and `package:material_ui/material_ui.dart`, the Material library in Flutter 3.50.
+
+## Other tools
+
+- Node.js 24 (includes `node:sqlite`, used by X ACT LE).
+- Chrome or Chromium to load the extension.
+
+## Quick start for every app
+
+```bash
+cd 'd*JENNerate-Apps-Co'
+
+# Flutter apps
+export PATH="$PWD/.flutter-sdk/bin:$PATH"
+(cd im-rich-bitch-core && flutter pub get && flutter run)
+(cd da-og-guardian && flutter pub get && flutter run)
+
+# Chrome extension
+(cd dead-ass-extension && npm install && npm run build)   # then load dist/ unpacked in Chrome
+
+# X ACT LE
+(cd x-act-le && npm install && npm run build && npm start)  # open http://localhost:3000
+```
+
+## Ownership
+
+Copyright (c) 2026 D*JENNerate APPS.Co. All rights reserved.

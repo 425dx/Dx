@@ -1,0 +1,21 @@
+{
+  "name": "dead-ass-extension",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "D.E.A.D@$$ — warns you when a page shows an email address you watch. Checks stay on your device.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.5"
+  }
+}
